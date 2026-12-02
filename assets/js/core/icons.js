@@ -1,4 +1,4 @@
-import { escapeHtml, escapeAttr } from './sanitize.js?v=20261127_1525';
+import { escapeHtml, escapeAttr } from './sanitize.js?v=20261202_1718';
 /**
  * TVZINHA ONLINE - Monochromatic UI SVGs & Channel Logos Registry
  */

@@ -1350,7 +1350,7 @@ STREAM_MEDIA_TYPE = re.compile(r"^(video/|audio/|application/(mp4|octet-stream)$
 # Hosts disguise segments (".jpeg", text/html): the address decides the type, else plain data
 STREAM_TYPE_BY_EXTENSION = {"ts": "video/mp2t", "mp4": "video/mp4", "m4s": "video/mp4", "m4v": "video/mp4",
                             "aac": "audio/aac", "m4a": "audio/mp4", "mp3": "audio/mpeg",
-                            "woff": "video/mp2t", "txt": "video/mp2t"}
+                            "woff": "video/mp2t", "txt": "video/mp2t", "png": "video/mp2t"}
 
 
 def is_http_url(value):
@@ -2098,7 +2098,7 @@ class DevAPIHandler(http.server.SimpleHTTPRequestHandler):
                 live_data, err = None, str(e)
             if live_data and live_data.get("primary_url"):
                 proxy_base = f"{self.server_origin}/api/stream"
-                proxied_url = proxied_stream_url(proxy_base, stream_key, live_data["primary_url"], "https://penterosa.lat/", origin="https://penterosa.lat")
+                proxied_url = proxied_stream_url(proxy_base, stream_key, live_data["primary_url"], "", origin="")
                 self.send_json(200, {
                     "success": True,
                     "category": "channel",
@@ -2106,8 +2106,9 @@ class DevAPIHandler(http.server.SimpleHTTPRequestHandler):
                     "primary_source": {
                         "label": "Servidor 1 (Ao Vivo)",
                         "type": "hls",
-                        "stream_url": proxied_url,
-                        "direct_url": None,
+                        "stream_url": live_data["primary_url"],
+                        "direct_url": live_data["primary_url"],
+                        "proxied_url": proxied_url,
                         "quality": 1080,
                         "alive": True
                     }
@@ -2514,7 +2515,7 @@ class DevAPIHandler(http.server.SimpleHTTPRequestHandler):
                 referer, origin = "", ""
             elif "pluto.tv" in target_url:
                 referer, origin = "https://pluto.tv/", "https://pluto.tv"
-            elif any(h in target_url for h in ["rfc-infinite.top", "apontaaimeupatrao.lat", "governosptx.org", "logicahost.com.br", "otteravision.com", "streamingdevideo.com.br"]):
+            elif any(h in target_url for h in ["rfc-infinite.top", "apontaaimeupatrao.lat", "governosptx.org", "logicahost.com.br", "otteravision.com", "streamingdevideo.com.br", "cloudfront-net.lat", "ebtv.lat", "maissbt.com", "multtv.tv.br", "jmvstream.com", "nxtv.com.br"]):
                 referer, origin = "", ""
             else:
                 referer = "https://tvzinhaonline.pages.dev/"
@@ -2542,7 +2543,7 @@ class DevAPIHandler(http.server.SimpleHTTPRequestHandler):
 
         with resp:
             content_type = (resp.headers.get("Content-Type", "") or "").lower()
-            is_m3u8 = ".m3u8" in target_url or ".m3u8" in final_url or "hls-proxy" in target_url or "mpegurl" in content_type or "index.txt" in target_url or "bombrilhoso.lat" in target_url or "penterosa.lat" in target_url
+            is_m3u8 = ".m3u8" in target_url or ".m3u8" in final_url or "hls-proxy" in target_url or "mpegurl" in content_type or "index.txt" in target_url or "error.txt" in target_url or "bombrilhoso.lat" in target_url or "penterosa.lat" in target_url or "cloudfront-net.lat" in target_url
             is_vtt = ".vtt" in target_url or ".vtt" in final_url or "text/vtt" in content_type
             is_ok = 200 <= resp.status < 300
 

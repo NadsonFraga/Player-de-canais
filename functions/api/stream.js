@@ -33,7 +33,7 @@ const MAX_REDIRECTS = 5;
 const MAX_BUFFERED_BYTES = 5 * 1024 * 1024;
 const MEDIA_TYPE = /^(video\/|audio\/|application\/(mp4|octet-stream)$|binary\/octet-stream$)/i;
 // Hosts disguise segments (".jpeg", text/html): the address decides the type, else plain data
-const TYPE_BY_EXTENSION = { ts: "video/mp2t", mp4: "video/mp4", m4s: "video/mp4", m4v: "video/mp4", aac: "audio/aac", m4a: "audio/mp4", mp3: "audio/mpeg", woff: "video/mp2t", txt: "video/mp2t" };
+const TYPE_BY_EXTENSION = { ts: "video/mp2t", mp4: "video/mp4", m4s: "video/mp4", m4v: "video/mp4", aac: "audio/aac", m4a: "audio/mp4", mp3: "audio/mpeg", woff: "video/mp2t", txt: "video/mp2t", png: "video/mp2t" };
 
 // A signed address is good for a day: covers a long pause and casting; resolve answers are cached 30 min at most
 export const STREAM_LINK_TTL_S = 24 * 3600;
@@ -228,7 +228,7 @@ export async function onRequestGet(context) {
     } else if (targetUrl.includes("pluto.tv")) {
       customReferer = "https://pluto.tv/";
       customOrigin = "https://pluto.tv";
-    } else if (targetUrl.includes("rfc-infinite.top") || targetUrl.includes("apontaaimeupatrao.lat") || targetUrl.includes("governosptx.org") || targetUrl.includes("logicahost.com.br") || targetUrl.includes("otteravision.com") || targetUrl.includes("streamingdevideo.com.br")) {
+    } else if (targetUrl.includes("rfc-infinite.top") || targetUrl.includes("apontaaimeupatrao.lat") || targetUrl.includes("governosptx.org") || targetUrl.includes("logicahost.com.br") || targetUrl.includes("otteravision.com") || targetUrl.includes("streamingdevideo.com.br") || targetUrl.includes("cloudfront-net.lat") || targetUrl.includes("ebtv.lat") || targetUrl.includes("maissbt.com") || targetUrl.includes("multtv.tv.br") || targetUrl.includes("jmvstream.com") || targetUrl.includes("nxtv.com.br")) {
       customReferer = "";
       customOrigin = "";
     } else {
@@ -268,7 +268,7 @@ export async function onRequestGet(context) {
   }
 
   const contentType = (upstream.headers.get("content-type") || "").toLowerCase();
-  const isM3U8 = targetUrl.includes(".m3u8") || finalUrl.includes(".m3u8") || targetUrl.includes("hls-proxy") || contentType.includes("mpegurl") || targetUrl.includes("index.txt") || targetUrl.includes("bombrilhoso.lat") || targetUrl.includes("penterosa.lat");
+  const isM3U8 = targetUrl.includes(".m3u8") || finalUrl.includes(".m3u8") || targetUrl.includes("hls-proxy") || contentType.includes("mpegurl") || targetUrl.includes("index.txt") || targetUrl.includes("error.txt") || targetUrl.includes("bombrilhoso.lat") || targetUrl.includes("penterosa.lat") || targetUrl.includes("cloudfront-net.lat");
   const isVtt = targetUrl.includes(".vtt") || finalUrl.includes(".vtt") || contentType.includes("text/vtt");
 
   // HLS playlist: rewrite relative and absolute paths (against the final address) so segments route through here
