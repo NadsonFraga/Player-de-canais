@@ -324,86 +324,42 @@ async function resolveZoko(malId, episode = 1) {
 }
 
 /**
- * Resolves dynamic live HLS stream for TV Channels through rdembed.online -> penterosa.lat
+ * Resolves dynamic live HLS stream for TV Channels via active ebtv.lat cluster
  */
 async function resolveLiveChannel(slug) {
   if (!slug) return null;
-  const userAgent = USER_AGENT;
   const endpoints = [
-    `https://rdembed.online/${slug}`,
-    `https://v1.rdembed.online/${slug}`,
-    `https://w1.rdembed.online/${slug}`
+    `https://w1.ebtv.lat/${slug}`,
+    `https://w3.ebtv.lat/${slug}`,
+    `https://w5.ebtv.lat/${slug}`
   ];
 
   for (const embedUrl of endpoints) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
     try {
-      const controller1 = new AbortController();
-      const t1 = setTimeout(() => controller1.abort(), 4000);
-      const res1 = await fetch(embedUrl, {
-        headers: { "User-Agent": userAgent, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
-        signal: controller1.signal
-      });
-      clearTimeout(t1);
-      if (!res1.ok) continue;
-      const html1 = await res1.text();
-      const m1 = html1.match(/src="(https:\/\/[^/]+\/__play\/[^"]+)"/);
-      if (!m1) continue;
-      const iframeSrc = m1[1].replaceAll("&amp;", "&");
-
-      const controller2 = new AbortController();
-      const t2 = setTimeout(() => controller2.abort(), 4000);
-      const res2 = await fetch(iframeSrc, {
-        headers: { "User-Agent": userAgent, "Referer": embedUrl },
-        signal: controller2.signal
-      });
-      clearTimeout(t2);
-      if (!res2.ok) continue;
-      const html2 = await res2.text();
-      const m2 = html2.match(/src="(https:\/\/[^/]+\/[^"]+)"/);
-      if (!m2) continue;
-      const playerUrl = m2[1].replaceAll("&amp;", "&");
-
-      const mHost = playerUrl.match(/^(https:\/\/[^/]+)/);
-      const playerBase = mHost ? mHost[1] : "https://penterosa.lat";
-
-      const controller3 = new AbortController();
-      const t3 = setTimeout(() => controller3.abort(), 4000);
-      const res3 = await fetch(playerUrl, {
-        headers: { "User-Agent": userAgent, "Referer": embedUrl },
-        signal: controller3.signal
-      });
-      clearTimeout(t3);
-      if (!res3.ok) continue;
-      const html3 = await res3.text();
-      const mRef = html3.match(/"ref":"([^"]+)"/);
-      if (!mRef) continue;
-      const refPath = mRef[1].replace(/\\\//g, "/");
-      const refUrl = `${playerBase}${refPath}`;
-
-      const controller4 = new AbortController();
-      const t4 = setTimeout(() => controller4.abort(), 4000);
-      const res4 = await fetch(refUrl, {
-        method: "POST",
+      const res = await fetch(embedUrl, {
         headers: {
-          "User-Agent": userAgent,
-          "Referer": playerUrl,
-          "Origin": playerBase,
-          "Accept": "application/json"
+          "User-Agent": USER_AGENT,
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Referer": "https://canais.free.nf/"
         },
-        signal: controller4.signal
+        signal: controller.signal
       });
-      clearTimeout(t4);
-      if (!res4.ok) continue;
-      const refData = await res4.json();
-      if (refData && refData.src) {
+      if (!res.ok) continue;
+      const html = await res.text();
+      const match = html.match(/const\s+src\s*=\s*"([^"]+)"/);
+      if (match && match[1] && match[1].startsWith("https://")) {
         return {
           slug,
-          stream_url: refData.src,
+          stream_url: match[1].trim(),
           type: "m3u8"
         };
       }
     } catch (e) {
       // Try next endpoint
+    } finally {
+      clearTimeout(timer);
     }
   }
   return null;
@@ -1523,7 +1479,7 @@ export async function onRequestGet(context) {
     if (liveData && liveData.stream_url) {
       const proxyBase = `${urlObj.origin}/api/stream`;
       const streamKey = await streamSigningKey(context.env);
-      const proxiedUrl = await proxiedStreamUrl(proxyBase, streamKey, liveData.stream_url, "https://penterosa.lat/", { origin: "https://penterosa.lat" });
+      const proxiedUrl = await proxiedStreamUrl(proxyBase, streamKey, liveData.stream_url, "", {});
       return new Response(JSON.stringify({
         success: true,
         category: "channel",
@@ -1531,8 +1487,9 @@ export async function onRequestGet(context) {
         primary_source: {
           label: "Servidor 1 (Ao Vivo)",
           type: "hls",
-          stream_url: proxiedUrl,
-          direct_url: null,
+          stream_url: liveData.stream_url,
+          direct_url: liveData.stream_url,
+          proxied_url: proxiedUrl,
           quality: 1080,
           alive: true
         }
