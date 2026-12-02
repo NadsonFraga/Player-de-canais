@@ -14,24 +14,24 @@ import {
     FAMOUS_DIRECTORS,
     FAMOUS_STUDIOS,
     MOVIE_SERVERS
-} from '../core/constants.js?v=20261202_1718';
-import { showToast } from '../core/toast.js?v=20261202_1718';
-import { filteredSearchPage, inYearRange } from '../core/searchFilter.js?v=20261202_1718';
-import { buildFeedRows } from '../core/feedRows.js?v=20261202_1718';
-import { isBackgroundMediaAllowed, syncPageLock } from '../core/activity.js?v=20261202_1718';
-import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261202_1718';
-import { getUiSvg } from '../core/icons.js?v=20261202_1718';
-import { mountNativePlayer, resolveDirectStream, atomicPlayerReset, setLoaderText, leaveStageFullscreen } from '../player/engine.js?v=20261202_1718';
-import { pushNavLayer, popNavLayer } from '../navigation/historyManager.js?v=20261202_1718';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261202_1718';
-import { fetchTmdb } from '../core/tmdb.js?v=20261202_1718';
-import { renderServerGroups } from '../core/serverGroups.js?v=20261202_1718';
-import { recordMovieOpened, saveMovieProgress, getMovieProgress } from '../core/watchProgress.js?v=20261202_1718';
-import { resumeStartTime } from '../core/resume.js?v=20261202_1718';
-import { openTitle, exitTitleTo } from './titlePage.js?v=20261202_1718';
-import { reachedEnd, titleFinished } from './ratePrompt.js?v=20261202_1718';
-import { getLibraryState, setWatchlist, setWatched, setRating } from '../core/library.js?v=20261202_1718';
-import { createRateStars, formatStars, starSvg } from '../core/rateStars.js?v=20261202_1718';
+} from '../core/constants.js?v=20261202_1905';
+import { showToast } from '../core/toast.js?v=20261202_1905';
+import { filteredSearchPage, inYearRange } from '../core/searchFilter.js?v=20261202_1905';
+import { buildFeedRows } from '../core/feedRows.js?v=20261202_1905';
+import { isBackgroundMediaAllowed, syncPageLock } from '../core/activity.js?v=20261202_1905';
+import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261202_1905';
+import { getUiSvg } from '../core/icons.js?v=20261202_1905';
+import { mountNativePlayer, resolveDirectStream, atomicPlayerReset, setLoaderText, leaveStageFullscreen } from '../player/engine.js?v=20261202_1905';
+import { pushNavLayer, popNavLayer } from '../navigation/historyManager.js?v=20261202_1905';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261202_1905';
+import { fetchTmdb } from '../core/tmdb.js?v=20261202_1905';
+import { renderServerGroups } from '../core/serverGroups.js?v=20261202_1905';
+import { recordMovieOpened, saveMovieProgress, getMovieProgress } from '../core/watchProgress.js?v=20261202_1905';
+import { resumeStartTime } from '../core/resume.js?v=20261202_1905';
+import { openTitle, exitTitleTo } from './titlePage.js?v=20261202_1905';
+import { reachedEnd, titleFinished } from './ratePrompt.js?v=20261202_1905';
+import { getLibraryState, setWatchlist, setWatched, setRating } from '../core/library.js?v=20261202_1905';
+import { createRateStars, formatStars, starSvg } from '../core/rateStars.js?v=20261202_1905';
 
 let isMoviesInitialized = false;
 let moviesCacheData = null;

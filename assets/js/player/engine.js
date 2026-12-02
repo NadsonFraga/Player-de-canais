@@ -3,19 +3,19 @@
  * Pure player controller with zero upward imports into business or navigation modules
  */
 
-import { store } from '../core/state.js?v=20261202_1718';
-import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261202_1718';
-import { showToast } from '../core/toast.js?v=20261202_1718';
-import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261202_1718';
-import { syncToLiveEdge, updateLiveStatusBadge, setupLiveLatencySync } from './liveLatency.js?v=20261202_1718';
-import { getPlayerPrefs, setPlayerPref } from '../core/playerPrefs.js?v=20261202_1718';
-import { formatClock } from '../core/resume.js?v=20261202_1718';
-import { fetchAniSkipSegments, fetchTvSkipSegments, complementSegments } from './skipSegments.js?v=20261202_1718';
-import { liveSourceLabel } from '../core/serverGroups.js?v=20261202_1718';
-import { CLIENT_PROVIDERS, resolveClientProvider, signStreamUrl } from './clientProviders.js?v=20261202_1718';
-import { getFlagSvg, srtToVtt } from './flags.js?v=20261202_1718';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261202_1718';
-import { fetchTmdb } from '../core/tmdb.js?v=20261202_1718';
+import { store } from '../core/state.js?v=20261202_1905';
+import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261202_1905';
+import { showToast } from '../core/toast.js?v=20261202_1905';
+import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261202_1905';
+import { syncToLiveEdge, updateLiveStatusBadge, setupLiveLatencySync } from './liveLatency.js?v=20261202_1905';
+import { getPlayerPrefs, setPlayerPref } from '../core/playerPrefs.js?v=20261202_1905';
+import { formatClock } from '../core/resume.js?v=20261202_1905';
+import { fetchAniSkipSegments, fetchTvSkipSegments, complementSegments } from './skipSegments.js?v=20261202_1905';
+import { liveSourceLabel } from '../core/serverGroups.js?v=20261202_1905';
+import { CLIENT_PROVIDERS, resolveClientProvider, signStreamUrl } from './clientProviders.js?v=20261202_1905';
+import { getFlagSvg, srtToVtt } from './flags.js?v=20261202_1905';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261202_1905';
+import { fetchTmdb } from '../core/tmdb.js?v=20261202_1905';
 
 // Global player references for cross-environment inspection and controls
 if (typeof window !== 'undefined') {
@@ -841,9 +841,11 @@ export async function mountTvDirectStream(channelData, sourceIndex = 0, onAllDir
         if (isStreamWorking || mountId !== window.tvMountCounter) return;
         console.warn(`[TvPlayer] Falha na fonte ${currentIndex + 1}/${sources.length} (${currentSource.name}): ${reason}`);
 
-        // For HTTPS sources, try a single /api/stream proxy fallback before auto-healing or cascading
+        // For HTTPS sources (except CDNs known to block Cloudflare Workers while serving ACAO=*),
+        // try a single /api/stream proxy fallback before auto-healing or cascading
         const rawUrl = currentSource.url || "";
-        if (!forceProxyFallback && rawUrl.startsWith("https://") && !rawUrl.includes("/api/stream")) {
+        const skipProxyFallback = /cloudfront-net\.lat/i.test(rawUrl);
+        if (!forceProxyFallback && !skipProxyFallback && rawUrl.startsWith("https://") && !rawUrl.includes("/api/stream")) {
             console.log(`[TvPlayer] Tentando fallback via proxy seguro para fonte ${currentIndex + 1}...`);
             mountTvDirectStream(channelData, currentIndex, onAllDirectFailed, onSourceChanged, true);
             return;
@@ -855,7 +857,7 @@ export async function mountTvDirectStream(channelData, sourceIndex = 0, onAllDir
             console.log(`[TvPlayer] Tentando auto-cura dinâmica para slug: ${currentSource.slug}...`);
             const freshUrl = await resolveChannelLiveUrl(currentSource.slug);
             if (mountId !== window.tvMountCounter) return;
-            if (freshUrl) {
+            if (freshUrl && freshUrl !== rawUrl) {
                 console.log(`[TvPlayer] Auto-cura bem sucedida para ${currentSource.slug}:`, freshUrl);
                 currentSource.url = freshUrl;
                 const altPrefixes = ["83bd6be8efcaa9e14801e99e469801a4", "5eae58763dcbe2a0584afac0ef91415a", "52d080a3e172c33fd6886a37e7"];
@@ -909,9 +911,8 @@ export async function mountTvDirectStream(channelData, sourceIndex = 0, onAllDir
 
     if (mountId !== window.tvMountCounter) return;
 
-    // Watchdog Timer: channels with dynamic slug resolution get extra time
-    // (dynamic resolve + sign can take up to 10-12s before Artplayer even starts loading)
-    const watchdogMs = (currentSource && currentSource.slug) ? 20000 : 15000;
+    // Watchdog Timer: fail fast if a live source stalls before starting playback
+    const watchdogMs = 12000;
     window.tvWatchdogTimer = setTimeout(() => {
         if (!isStreamWorking && mountId === window.tvMountCounter) {
             triggerDirectCascade(`Tempo limite de carregamento (${watchdogMs / 1000}s) esgotado`);
