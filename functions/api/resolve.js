@@ -299,26 +299,37 @@ async function resolveMgeb(type, id, season = 1, episode = 1) {
 /**
  * Resolves ZokoAnime stream for Subtitled Animes (1080p FHD HLS + Subtitles)
  */
-async function resolveZoko(malId, episode = 1) {
+async function resolveZoko(malId, episode = 1, debugOut = null) {
   const url = `https://zokoanime.video/stream/mal/${malId}/${episode}/sub`;
-  const res = await fetch(url, {
-    headers: {
-      "User-Agent": USER_AGENT,
-      "Referer": "https://tvzinhaonline.pages.dev/",
-    },
-  });
-
-  if (!res.ok) return null;
-  const html = await res.text();
-
-  const pMatch = html.match(/window\.__P\s*=\s*["']([^"']+)["']/);
-  if (!pMatch) return null;
-
   try {
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent": USER_AGENT,
+        "Referer": "https://tvzinhaonline.pages.dev/",
+      },
+    });
+
+    if (debugOut) {
+      debugOut.endpoint = url;
+      debugOut.status = res.status;
+    }
+    if (!res.ok) return null;
+    const html = await res.text();
+
+    const pMatch = html.match(/window\.__P\s*=\s*["']([^"']+)["']/);
+    if (!pMatch) {
+      if (debugOut) debugOut.error = "missing_payload";
+      return null;
+    }
+
     const jsonStr = xorDecrypt(pMatch[1]);
     const payload = JSON.parse(jsonStr);
     return payload;
   } catch (e) {
+    if (debugOut) {
+      debugOut.endpoint = url;
+      debugOut.error = e.message || String(e);
+    }
     return null;
   }
 }
@@ -1557,6 +1568,8 @@ export async function onRequestGet(context) {
   const requestedSource = urlObj.searchParams.get("source") || (type === "anime" && lang === "sub" ? "anime_native" : "mgeb");
   const imdbId = urlObj.searchParams.get("imdb_id");
 
+  let providerDebug = null;
+
   // ROTA 1: Anime Legendado (ZokoAnime)
   if (requestedSource === "anime_native" || (type === "anime" && lang === "sub" && requestedSource === "mgeb")) {
     let malIds = [];
@@ -1572,17 +1585,21 @@ export async function onRequestGet(context) {
     // Entries tied for best are all tried before giving up (the first one may be missing on the stream host)
     let zokoData = null;
     let effectiveEpisode = episode;
+    const zokoDebug = {};
     for (const candidateId of malIds) {
       const candidateEpisode = await timed("span", pickEpisodeNumber(candidateId, {
         season, relative: episode, absolute: absoluteEpisodeParam, total: totalEpisodesParam,
       }));
-      const data = await timed("zoko", resolveZoko(candidateId, candidateEpisode));
+      const data = await timed("zoko", resolveZoko(candidateId, candidateEpisode, zokoDebug));
       if (data && data.src) {
         zokoData = data;
         malId = candidateId;
         effectiveEpisode = candidateEpisode;
         break;
       }
+    }
+    if (!zokoData && (zokoDebug.endpoint || malIds.length === 0)) {
+      providerDebug = malIds.length === 0 ? { error: "no_mal_candidates" } : zokoDebug;
     }
 
     if (zokoData && aniskipOnly) {
@@ -1626,8 +1643,6 @@ export async function onRequestGet(context) {
       };
     }
   }
-
-  let providerDebug = null;
 
   // ROTA 2: FenixFlix (PT-BR Dublado)
   if (!result && requestedSource === "fenixflix" && (id || imdbId)) {

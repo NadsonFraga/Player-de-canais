@@ -6,8 +6,8 @@
  * Signs final proxy URLs through /api/resolve?action=sign for streams requiring custom Referer headers.
  */
 
-import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261202_1905';
-import { fetchTmdb } from '../core/tmdb.js?v=20261202_1905';
+import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261203_0937';
+import { fetchTmdb } from '../core/tmdb.js?v=20261203_0937';
 
 /* ============================================================
  * 0. STREAM SIGNING HELPER
@@ -294,6 +294,10 @@ export async function resolveFenixFlixClient(options = {}) {
         if (!a.isSubbed && b.isSubbed) return 1;
       }
       if (b.providerTier !== a.providerTier) return b.providerTier - a.providerTier;
+      // FenixHub /r/hf_* tokens redirect to workers.dev MP4s (HTTP 206 + CORS), whereas non-hf tokens often hit koyeb.app (HTTP 400 on Range)
+      const aIsHf = /\/r\/hf_/i.test(a.file || '');
+      const bIsHf = /\/r\/hf_/i.test(b.file || '');
+      if (aIsHf !== bIsHf) return aIsHf ? -1 : 1;
       if (b.quality !== a.quality) return b.quality - a.quality;
       if (a.type === 'hls' && b.type !== 'hls') return -1;
       if (b.type === 'hls' && a.type !== 'hls') return 1;
@@ -304,42 +308,65 @@ export async function resolveFenixFlixClient(options = {}) {
       return { success: false, error: 'FenixFlix sem fontes correspondentes ao áudio selecionado', provider: 'fenixflix', reason: 'no_sources' };
     }
 
-    // Sign proxy URLs for streams needing referer
-    const itemsToSign = parsed.map(s => {
+    // FenixHub blocks Cloudflare /api/stream with HTTP 403, but /r/... over HTTPS returns 302 + ACAO:* directly in the browser.
+    // Other third-party scrapers (zunderflix, hollymovies, embedplayer2) still need /api/stream with custom Referer headers.
+    const itemsToSign = [];
+    const directMap = new Map();
+
+    parsed.forEach((s, idx) => {
       const rawFile = (s.file || '').trim();
-      // FenixHub and Fenixbot streams redirect to upstream CDNs with self-signed SSL certs (e.g. dbonline.tech-cdn.top).
-      // They MUST be proxied via /api/stream to guarantee valid HTTPS, HTTP 206 Range, and open CORS without browser ERR_CERT_AUTHORITY_INVALID.
+      const rawLower = rawFile.toLowerCase();
+      const isFenixHub = rawLower.includes('fenixhub.online') || rawLower.includes('fenixflix');
       const isDirectMp4 = (rawFile.includes('.mp4') || rawFile.includes('/stream/')) && (
         rawFile.includes('fontedecanais') ||
         rawFile.includes('57lgoe65efxo71.com') ||
         rawFile.includes('77zzhf54vdll71.com') ||
         rawFile.includes('/movies/') ||
         rawFile.includes('/series/')
-      ) && !rawFile.includes('fenixhub') && !rawFile.includes('fenixflix') && !rawFile.includes('fenixbot') && !rawFile.includes('tech-cdn');
-      const directCleanUrl = isDirectMp4 ? rawFile.replace(/^http:\/\//i, 'https://').replace(/:80\//, '/') : rawFile;
-      const { referer, origin } = getStreamHeaders(rawFile);
-      return {
-        url: directCleanUrl,
-        referer,
-        origin,
-        sourceItem: s,
-        isDirectMp4
-      };
+      ) && !isFenixHub && !rawFile.includes('fenixbot') && !rawFile.includes('tech-cdn');
+
+      if (isFenixHub || isDirectMp4) {
+        const httpsUrl = rawFile.replace(/^http:\/\//i, 'https://').replace(/:80\//, '/');
+        directMap.set(idx, { url: httpsUrl, referer: '', origin: '' });
+      } else {
+        const { referer, origin } = getStreamHeaders(rawFile);
+        itemsToSign.push({ idx, url: rawFile, referer, origin });
+      }
     });
 
-    const signedResults = await signStreamUrlsBatch(itemsToSign);
+    const signedBatch = itemsToSign.length ? await signStreamUrlsBatch(itemsToSign) : [];
+    const signedByIdx = new Map();
+    signedBatch.forEach((item, i) => {
+      const origIdx = itemsToSign[i]?.idx;
+      if (origIdx !== undefined) signedByIdx.set(origIdx, item);
+    });
 
-    const sources = signedResults.map((item, idx) => {
-      const s = parsed[idx] || item.sourceItem;
-      const finalStreamUrl = item.isDirectMp4 ? item.url : (item.signed_url || item.url);
-      const isDirectHls = !item.isDirectMp4 && s.type === 'hls' && /^https:\/\//i.test(s.file);
+    const sources = parsed.map((s, idx) => {
+      const directItem = directMap.get(idx);
+      if (directItem) {
+        return {
+          label: s.label,
+          type: s.type,
+          stream_url: directItem.url,
+          direct_url: directItem.url,
+          raw_url: s.file,
+          headers: {},
+          quality: s.quality || 1080,
+          isDubbed: Boolean(s.isDubbed),
+          isSubbed: Boolean(s.isSubbed),
+          audio: s.isDubbed ? 'dubbed' : (s.isSubbed ? 'subtitled' : 'original')
+        };
+      }
+      const signed = signedByIdx.get(idx) || {};
+      const finalStreamUrl = signed.signed_url || s.file;
+      const isDirectHls = s.type === 'hls' && /^https:\/\//i.test(s.file);
       return {
         label: s.label,
         type: s.type,
         stream_url: finalStreamUrl,
         direct_url: isDirectHls ? s.file : null,
         raw_url: s.file,
-        headers: { 'Referer': item.referer, 'Origin': item.origin },
+        headers: { 'Referer': signed.referer || '', 'Origin': signed.origin || '' },
         quality: s.quality || 1080,
         isDubbed: Boolean(s.isDubbed),
         isSubbed: Boolean(s.isSubbed),
@@ -376,18 +403,41 @@ export async function resolveFenixFlixClient(options = {}) {
  * tokens to the user's residential IP instead of Cloudflare Datacenter IPs.
  * ============================================================ */
 
+function mgebEpisodeMatches(resolvedTitle, season, episode) {
+  const m = /\bT(\d+)E(\d+)\b/i.exec(resolvedTitle || '');
+  if (!m) return true;
+  return Number(m[1]) === Number(season) && Number(m[2]) === Number(episode);
+}
+
+function mgebSourceKey(file) {
+  return String(file || '').trim().replace(/^https?:\/\//i, '').replace(/:80\//, '/').split('?')[0];
+}
+
 export async function resolveMgebClient(options = {}) {
-  const { id, imdb_id = null, type = 'movie', season = 1, episode = 1, title = '' } = options;
-  if (!id && !imdb_id) return null;
+  const { id, type = 'movie', season = 1, episode = 1, title = '' } = options;
+  let imdbId = options.imdbId || options.imdb_id || null;
+  if (!id && !imdbId) return null;
   const isSeries = type === 'series' || type === 'serie' || type === 'tv' || type === 'anime';
 
+  // Fetch IMDb ID from TMDB if not provided so we can merge IMDb + TMDB sources (MGEB serves different hosts per ID)
+  if (!imdbId && id && /^\d+$/.test(String(id))) {
+    try {
+      const tmdbPath = isSeries ? `tv/${id}/external_ids` : `movie/${id}`;
+      const tmdbData = await fetchTmdb(tmdbPath);
+      if (tmdbData && tmdbData.imdb_id && String(tmdbData.imdb_id).startsWith('tt')) {
+        imdbId = String(tmdbData.imdb_id);
+      }
+    } catch {}
+  }
+
   const targetIds = [];
-  if (id) targetIds.push(id);
-  if (imdb_id && imdb_id !== id) targetIds.push(imdb_id);
+  if (imdbId) targetIds.push(imdbId);
+  if (id && String(id) !== String(imdbId)) targetIds.push(String(id));
 
   const hosts = ['https://mgeb.lat', 'https://mgeb.space'];
+  const isTvCollision = (t) => type === 'movie' && /[-–]\s*T\d+E\d+|S\d+E\d+|Epis[oó]dio|\bPiloto\b/i.test(t || '');
 
-  for (const mediaId of targetIds) {
+  const fetchOne = async (mediaId) => {
     const path = isSeries
       ? `embed/serie/${mediaId}/${season}/${episode}`
       : `embed/${mediaId}`;
@@ -411,57 +461,104 @@ export async function resolveMgebClient(options = {}) {
         if (!Array.isArray(rawSources) || rawSources.length === 0) continue;
 
         const titleMatch = html.match(/var\s+title\s*=\s*"(.*?)";/);
-        const resolvedTitle = titleMatch ? titleMatch[1].replace(/\\\//g, '/') : (title || (isSeries ? `Série T${season}E${episode}` : 'Filme'));
+        const resolvedTitle = titleMatch ? titleMatch[1].replace(/\\\//g, '/') : '';
+        if (isTvCollision(resolvedTitle)) continue;
+        if (isSeries && !mgebEpisodeMatches(resolvedTitle, season, episode)) continue;
 
         const validSources = rawSources.filter(s => {
           const f = (s.file || '').toLowerCase();
           return f && !f.includes('streamtape') && !f.includes('tapecontent');
         });
-
         if (!validSources.length) continue;
 
-        const sources = validSources.map((s, idx) => {
-          const rawFile = (s.file || '').trim();
-          const label = s.label || `Opção ${idx + 1}`;
-          const isHls = rawFile.includes('.m3u8') || rawFile.includes('/hls') || (s.type === 'hls');
-          let quality = 1080;
-          if (label.includes('4K') || label.includes('2160')) quality = 2160;
-          else if (label.includes('1080')) quality = 1080;
-          else if (label.includes('720')) quality = 720;
-          else if (label.includes('480') || rawFile.includes('480p') || rawFile.includes('-sd.')) quality = 480;
-          else if (rawFile.includes('cache/hls')) quality = 480;
-
-          return {
-            label,
-            type: isHls ? 'hls' : 'mp4',
-            stream_url: rawFile,
-            direct_url: rawFile,
-            raw_url: rawFile,
-            quality,
-            alive: true
-          };
-        });
-
-        // Highest quality first: 1080p/720p before 480p
-        sources.sort((a, b) => (b.quality - a.quality));
-
-        return {
-          success: true,
-          provider: 'mgeb',
-          title: resolvedTitle,
-          category: type,
-          primary_source: sources[0],
-          fallback_sources: sources.slice(1),
-          subtitles: [],
-          aniskip: { mal_id: null, episode, ready: false }
-        };
+        return { title: resolvedTitle, host, sources: validSources };
       } catch (e) {
         console.warn(`[ClientProviders] MgebClient falhou no host ${host}:`, e);
       }
     }
+    return null;
+  };
+
+  const results = (await Promise.all(targetIds.map(fetchOne))).filter(Boolean);
+  if (!results.length) return null;
+
+  const resolvedTitle = results[0].title || title || (isSeries ? `Série T${season}E${episode}` : 'Filme');
+  const seenKeys = new Set();
+  const merged = [];
+  for (const r of results) {
+    for (const s of r.sources) {
+      const key = mgebSourceKey(s.file);
+      if (!seenKeys.has(key)) {
+        seenKeys.add(key);
+        merged.push({ ...s, _host: r.host });
+      }
+    }
   }
 
-  return null;
+  const parsed = merged.map((s, idx) => {
+    const rawFile = (s.file || '').trim();
+    const label = s.label || `Opção ${idx + 1}`;
+    const isHls = rawFile.includes('.m3u8') || rawFile.includes('/hls') || rawFile.includes('master.txt') || (s.type === 'hls');
+    let quality = 1080;
+    if (label.includes('4K') || label.includes('2160')) quality = 2160;
+    else if (label.includes('1080')) quality = 1080;
+    else if (label.includes('720')) quality = 720;
+    else if (label.includes('480') || rawFile.includes('480p') || rawFile.includes('-sd.')) quality = 480;
+    else if (rawFile.includes('cache/hls')) quality = 480;
+
+    // FirePlayer /includes/hls.php proxies often return corrupt HTML-wrapped manifests
+    const isHlsPhp = /\/includes\/hls\.php/i.test(rawFile);
+
+    return {
+      label,
+      type: isHls ? 'hls' : 'mp4',
+      rawFile,
+      host: s._host,
+      quality,
+      isHlsPhp
+    };
+  });
+
+  // Highest quality first, demoting fragile /includes/hls.php wrappers at equal quality
+  parsed.sort((a, b) => {
+    if (b.quality !== a.quality) return b.quality - a.quality;
+    if (a.isHlsPhp !== b.isHlsPhp) return a.isHlsPhp ? 1 : -1;
+    return 0;
+  });
+
+  // Sign /api/stream proxy URLs so CORS-restricted CDNs (e.g. g38wwnp87213s.sbs) seamlessly fall back to the proxy
+  const signItems = parsed.map(s => ({
+    url: s.rawFile,
+    referer: `${s.host}/`,
+    origin: s.host
+  }));
+  const signed = await signStreamUrlsBatch(signItems);
+
+  const sources = parsed.map((s, idx) => {
+    const proxiedUrl = signed[idx]?.signed_url || s.rawFile;
+    const directUrl = /^https:\/\//i.test(s.rawFile) ? s.rawFile : null;
+    return {
+      label: s.label,
+      type: s.type,
+      stream_url: proxiedUrl,
+      direct_url: directUrl,
+      raw_url: s.rawFile,
+      headers: { 'Referer': `${s.host}/`, 'Origin': s.host },
+      quality: s.quality,
+      alive: true
+    };
+  });
+
+  return {
+    success: true,
+    provider: 'mgeb',
+    title: resolvedTitle,
+    category: type,
+    primary_source: sources[0],
+    fallback_sources: sources.slice(1),
+    subtitles: [],
+    aniskip: { mal_id: null, episode, ready: false }
+  };
 }
 
 /* ============================================================
