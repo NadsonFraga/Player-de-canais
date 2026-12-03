@@ -3,7 +3,7 @@
  * Implements strict hierarchical back navigation across all tabs, searches, modals, drawers, and active media.
  */
 
-import { store } from '../core/state.js?v=20261203_0930';
+import { store } from '../core/state.js?v=20261203_0939';
 
 let navigationDepth = 0;
 let isProgrammaticBack = false;
