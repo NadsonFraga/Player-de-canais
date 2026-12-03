@@ -8,6 +8,17 @@
     display: none !important;
 }
 
+/* Pre-paint gate set synchronously by guard.js when a profile pick is required on load */
+html.profile-gate-pending,
+html.profile-gate-pending body {
+    overflow: hidden !important;
+}
+
+html.profile-gate-pending body > :not(#profile-page):not(#app-toast) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
 .profile-page {
     position: fixed;
     inset: 0;

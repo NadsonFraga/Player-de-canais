@@ -7,16 +7,16 @@
  * whose data the site reads (core/profileStore.js) and goes to Início. The first time a profile is used on a device
  * that has guest data, the page asks whether that data goes with it.
  */
-import { getAccount, getActiveProfile, createProfile, updateProfile, removeProfile, profileNameProblem, ACCOUNT_EVENT } from '../core/account.js?v=20261202_1905';
-import { leaveAccount } from '../core/sync.js?v=20261202_1905';
-import { activeProfileId, setActiveProfile, timeSinceLastUse, touchProfile, shouldAskAboutGuestData, markGuestDataAsked, copyGuestDataTo, removeProfileData } from '../core/profileStore.js?v=20261202_1905';
-import { AVATAR_FACES, AVATAR_ICONS, DEFAULT_AVATAR, avatarSrc, freeAvatar } from '../core/avatars.js?v=20261202_1905';
-import { showToast } from '../core/toast.js?v=20261202_1905';
-import { syncPageLock } from '../core/activity.js?v=20261202_1905';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261202_1905';
-import { pushNavLayer, popNavLayer, isHandlingBack, runNavBatch } from '../navigation/historyManager.js?v=20261202_1905';
-import { switchAppView } from '../navigation/router.js?v=20261202_1905';
-import { isTitlePageOpen, exitTitleTo } from './titlePage.js?v=20261202_1905';
+import { getAccount, getActiveProfile, createProfile, updateProfile, removeProfile, profileNameProblem, ACCOUNT_EVENT } from '../core/account.js?v=20261203_0930';
+import { leaveAccount } from '../core/sync.js?v=20261203_0930';
+import { activeProfileId, setActiveProfile, timeSinceLastUse, touchProfile, shouldAskAboutGuestData, markGuestDataAsked, copyGuestDataTo, removeProfileData } from '../core/profileStore.js?v=20261203_0930';
+import { AVATAR_FACES, AVATAR_ICONS, DEFAULT_AVATAR, avatarSrc, freeAvatar } from '../core/avatars.js?v=20261203_0930';
+import { showToast } from '../core/toast.js?v=20261203_0930';
+import { syncPageLock } from '../core/activity.js?v=20261203_0930';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261203_0930';
+import { pushNavLayer, popNavLayer, isHandlingBack, runNavBatch } from '../navigation/historyManager.js?v=20261203_0930';
+import { switchAppView } from '../navigation/router.js?v=20261203_0930';
+import { isTitlePageOpen, exitTitleTo } from './titlePage.js?v=20261203_0930';
 
 const MAX_PROFILES = 5;
 // Away longer than this: the picker asks again who is watching
@@ -392,6 +392,10 @@ function playerOpen() {
     });
 }
 
+function clearProfileGate() {
+    document.documentElement.classList.remove('profile-gate-pending');
+}
+
 /** Signed in with no profile in use (or one removed elsewhere), or away for more than 3 hours: ask who is watching. */
 function needsPick() {
     if (!getAccount().signedIn) return false;
@@ -402,6 +406,16 @@ function needsPick() {
 export function checkProfileOnStart() {
     if (needsPick()) openProfilePicker({ required: true });
     else touchProfile();
+    clearProfileGate();
+}
+
+function checkIdleProfile() {
+    if (document.hidden) return;
+    if (needsPick()) {
+        if (!playerOpen() && !isProfilePageOpen() && !isAccountPageOpen()) openProfilePicker({ required: true });
+        return;
+    }
+    touchProfile();
 }
 
 export function setupProfilePage() {
@@ -449,6 +463,7 @@ export function setupProfilePage() {
 
     window.addEventListener(ACCOUNT_EVENT, () => {
         if (!getAccount().signedIn) {
+            clearProfileGate();
             if (isProfilePageOpen()) {
                 required = false;
                 closeProfilePage();
@@ -463,13 +478,9 @@ export function setupProfilePage() {
         if (!getActiveProfile() && !isAccountPageOpen()) openProfilePicker({ required: true });
     });
 
-    // The last use, for the 3-hour rule: while the page is on screen, and on coming back to the tab
-    setInterval(() => {
-        if (!document.hidden) touchProfile();
-    }, 60 * 1000);
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) return;
-        if (needsPick() && !playerOpen() && !isProfilePageOpen() && !isAccountPageOpen()) openProfilePicker({ required: true });
-        else touchProfile();
-    });
+    // The last use, for the 3-hour rule: while the page is on screen, on focus/bfcache restore, and on returning to the tab
+    setInterval(checkIdleProfile, 60 * 1000);
+    document.addEventListener('visibilitychange', checkIdleProfile);
+    window.addEventListener('focus', checkIdleProfile);
+    window.addEventListener('pageshow', checkIdleProfile);
 }

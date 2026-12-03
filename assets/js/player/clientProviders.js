@@ -6,8 +6,8 @@
  * Signs final proxy URLs through /api/resolve?action=sign for streams requiring custom Referer headers.
  */
 
-import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261202_1905';
-import { fetchTmdb } from '../core/tmdb.js?v=20261202_1905';
+import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261203_0930';
+import { fetchTmdb } from '../core/tmdb.js?v=20261203_0930';
 
 /* ============================================================
  * 0. STREAM SIGNING HELPER
