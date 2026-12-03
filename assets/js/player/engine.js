@@ -3,19 +3,19 @@
  * Pure player controller with zero upward imports into business or navigation modules
  */
 
-import { store } from '../core/state.js?v=20261203_0937';
-import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261203_0937';
-import { showToast } from '../core/toast.js?v=20261203_0937';
-import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261203_0937';
-import { syncToLiveEdge, updateLiveStatusBadge, setupLiveLatencySync } from './liveLatency.js?v=20261203_0937';
-import { getPlayerPrefs, setPlayerPref } from '../core/playerPrefs.js?v=20261203_0937';
-import { formatClock } from '../core/resume.js?v=20261203_0937';
-import { fetchAniSkipSegments, fetchTvSkipSegments, complementSegments } from './skipSegments.js?v=20261203_0937';
-import { liveSourceLabel } from '../core/serverGroups.js?v=20261203_0937';
-import { CLIENT_PROVIDERS, resolveClientProvider, signStreamUrl } from './clientProviders.js?v=20261203_0937';
-import { getFlagSvg, srtToVtt } from './flags.js?v=20261203_0937';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261203_0937';
-import { fetchTmdb } from '../core/tmdb.js?v=20261203_0937';
+import { store } from '../core/state.js?v=20261203_0939';
+import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261203_0939';
+import { showToast } from '../core/toast.js?v=20261203_0939';
+import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261203_0939';
+import { syncToLiveEdge, updateLiveStatusBadge, setupLiveLatencySync } from './liveLatency.js?v=20261203_0939';
+import { getPlayerPrefs, setPlayerPref } from '../core/playerPrefs.js?v=20261203_0939';
+import { formatClock } from '../core/resume.js?v=20261203_0939';
+import { fetchAniSkipSegments, fetchTvSkipSegments, complementSegments } from './skipSegments.js?v=20261203_0939';
+import { liveSourceLabel } from '../core/serverGroups.js?v=20261203_0939';
+import { CLIENT_PROVIDERS, resolveClientProvider, signStreamUrl } from './clientProviders.js?v=20261203_0939';
+import { getFlagSvg, srtToVtt } from './flags.js?v=20261203_0939';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261203_0939';
+import { fetchTmdb } from '../core/tmdb.js?v=20261203_0939';
 
 // Global player references for cross-environment inspection and controls
 if (typeof window !== 'undefined') {
