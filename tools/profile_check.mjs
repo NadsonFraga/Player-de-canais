@@ -303,17 +303,33 @@ try {
   await b.evaluate("(history.back(), true)");
   await waitFor(b, `!(${PICKER_OPEN})`, 3000);
 
-  // 7. More than 3 hours away: the picker on opening the site (no question again)
+  // 7. More than 3 hours away: the picker on opening the site (no question again, and no Home flash before it)
   await b.evaluate("(() => { const p = JSON.parse(localStorage.getItem('tvzinha_profile_v1')); p.lastSeen = Date.now() - 4 * 3600 * 1000; localStorage.setItem('tvzinha_profile_v1', JSON.stringify(p)); return true; })()");
   await startApp(b);
+  const immediate = await b.evaluate(`(() => {
+    const gateCssWorks = (() => {
+      document.documentElement.classList.add('profile-gate-pending');
+      const hidden = getComputedStyle(document.getElementById('view-home')).visibility === 'hidden'
+        && getComputedStyle(document.getElementById('floating-nav-capsule')).visibility === 'hidden';
+      document.documentElement.classList.remove('profile-gate-pending');
+      return hidden;
+    })();
+    return {
+      open: ${PICKER_OPEN},
+      gateCleared: !document.documentElement.classList.contains('profile-gate-pending'),
+      gateCssWorks
+    };
+  })()`);
   const again = await waitFor(b, PICKER_OPEN, 5000);
   await b.evaluate(tile(nickname));
   const noQuestion = await waitFor(b, `!(${PICKER_OPEN})`, 4000);
   await b.evaluate("(() => { const p = JSON.parse(localStorage.getItem('tvzinha_profile_v1')); p.lastSeen = Date.now() - 30 * 60 * 1000; localStorage.setItem('tvzinha_profile_v1', JSON.stringify(p)); return true; })()");
   await startApp(b);
   await sleep(1200);
-  const within = await b.evaluate(PICKER_OPEN);
-  check("4 hours away: the picker asks again (and not the data question); 30 minutes away: it does not", again !== null && noQuestion !== null && !within);
+  const within = await b.evaluate(`({ open: ${PICKER_OPEN}, gateCleared: !document.documentElement.classList.contains('profile-gate-pending'), homeVisible: getComputedStyle(document.getElementById('view-home')).visibility === 'visible' })`);
+  check("4 hours away: picker opens immediately without Home flash (and no data question); 30 minutes away: Home stays visible",
+    immediate.open && immediate.gateCleared && immediate.gateCssWorks && again !== null && noQuestion !== null && !within.open && within.gateCleared && within.homeVisible,
+    JSON.stringify({ immediate, within }));
 
   // 8. Phones: the picker and the editor fit; Sair da conta from the picker brings back the guest data
   await b.viewport(390, 844, true);

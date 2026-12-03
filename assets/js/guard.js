@@ -97,4 +97,25 @@
       return '';
     }
   });
+
+  // 5. Pre-paint profile gate: when signed in and a profile pick is required (>3h idle or none active),
+  // hide the underlying app shell before the first paint so Home never flashes behind #profile-page.
+  try {
+    var rawAccount = localStorage.getItem('tvzinha_account_v1');
+    if (rawAccount) {
+      var accountData = JSON.parse(rawAccount);
+      if (accountData && accountData.account && accountData.account.nickname) {
+        var profiles = Array.isArray(accountData.profiles) ? accountData.profiles : [];
+        var rawProfile = localStorage.getItem('tvzinha_profile_v1');
+        var profileData = rawProfile ? JSON.parse(rawProfile) : null;
+        var profileId = profileData && profileData.profileId;
+        var lastSeen = profileData ? Number(profileData.lastSeen) || 0 : 0;
+        var hasValidProfile = Boolean(profileId) && profiles.some(function(p) { return p && p.id === profileId; });
+        var expired = !lastSeen || (Date.now() - lastSeen) > 3 * 3600 * 1000;
+        if (!hasValidProfile || expired) {
+          document.documentElement.classList.add('profile-gate-pending');
+        }
+      }
+    }
+  } catch (e) {}
 })();

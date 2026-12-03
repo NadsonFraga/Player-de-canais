@@ -7,25 +7,25 @@
  * The search reads TMDB's multi search once per query (one /api/tmdb call, after a short pause in the typing) and
  * splits it into Filmes, Séries, Animes and Pessoas on the page; channels are searched in the list already loaded.
  */
-import { store } from '../core/state.js?v=20261202_1905';
-import { TMDB_IMG_W185 } from '../core/constants.js?v=20261202_1905';
-import { fetchTmdb } from '../core/tmdb.js?v=20261202_1905';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261202_1905';
-import { showToast } from '../core/toast.js?v=20261202_1905';
-import { syncPageLock } from '../core/activity.js?v=20261202_1905';
-import { getChannelLogoSrc } from '../core/icons.js?v=20261202_1905';
-import { pushNavLayer, popNavLayer, runNavBatch } from '../navigation/historyManager.js?v=20261202_1905';
-import { openTitle, openPersonTitles, fillCards, isTitlePageOpen, closeTitlePage } from './titlePage.js?v=20261202_1905';
-import { isAnimeShow } from './series.js?v=20261202_1905';
-import { selectChannelByName } from './channels.js?v=20261202_1905';
-import { openCollection } from './collection.js?v=20261202_1905';
-import { getAccount, getActiveProfile, ACCOUNT_EVENT } from '../core/account.js?v=20261202_1905';
-import { leaveAccount, getSyncStatus, syncStatusText, SYNC_EVENT } from '../core/sync.js?v=20261202_1905';
-import { PROFILE_EVENT } from '../core/profileStore.js?v=20261202_1905';
-import { avatarSrc } from '../core/avatars.js?v=20261202_1905';
-import { openAccountPage } from './accountPage.js?v=20261202_1905';
-import { openProfilePicker } from './profilePage.js?v=20261202_1905';
-import { openSettingsPage } from './settingsPage.js?v=20261202_1905';
+import { store } from '../core/state.js?v=20261203_0930';
+import { TMDB_IMG_W185 } from '../core/constants.js?v=20261203_0930';
+import { fetchTmdb } from '../core/tmdb.js?v=20261203_0930';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261203_0930';
+import { showToast } from '../core/toast.js?v=20261203_0930';
+import { syncPageLock } from '../core/activity.js?v=20261203_0930';
+import { getChannelLogoSrc } from '../core/icons.js?v=20261203_0930';
+import { pushNavLayer, popNavLayer, runNavBatch } from '../navigation/historyManager.js?v=20261203_0930';
+import { openTitle, openPersonTitles, fillCards, isTitlePageOpen, closeTitlePage } from './titlePage.js?v=20261203_0930';
+import { isAnimeShow } from './series.js?v=20261203_0930';
+import { selectChannelByName } from './channels.js?v=20261203_0930';
+import { openCollection } from './collection.js?v=20261203_0930';
+import { getAccount, getActiveProfile, ACCOUNT_EVENT } from '../core/account.js?v=20261203_0930';
+import { leaveAccount, getSyncStatus, syncStatusText, SYNC_EVENT } from '../core/sync.js?v=20261203_0930';
+import { PROFILE_EVENT } from '../core/profileStore.js?v=20261203_0930';
+import { avatarSrc } from '../core/avatars.js?v=20261203_0930';
+import { openAccountPage } from './accountPage.js?v=20261203_0930';
+import { openProfilePicker } from './profilePage.js?v=20261203_0930';
+import { openSettingsPage } from './settingsPage.js?v=20261203_0930';
 
 const SEARCH_PAUSE_MS = 350;
 const MIN_QUERY = 2;
