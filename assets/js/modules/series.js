@@ -12,23 +12,23 @@ import {
     TMDB_SERIES_CACHE_KEY,
     TMDB_ANIMES_CACHE_KEY,
     SERIES_SERVERS
-} from '../core/constants.js?v=20261203_0939';
-import { showToast } from '../core/toast.js?v=20261203_0939';
-import { filteredSearchPage, inYearRange } from '../core/searchFilter.js?v=20261203_0939';
-import { buildFeedRows } from '../core/feedRows.js?v=20261203_0939';
-import { isBackgroundMediaAllowed, syncPageLock } from '../core/activity.js?v=20261203_0939';
-import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261203_0939';
-import { resumeStartTime } from '../core/resume.js?v=20261203_0939';
-import { mountNativePlayer, resolveDirectStream, prefetchDirectStream, atomicPlayerReset, setLoaderText, leaveStageFullscreen } from '../player/engine.js?v=20261203_0939';
-import { pushNavLayer, popNavLayer } from '../navigation/historyManager.js?v=20261203_0939';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261203_0939';
-import { fetchTmdb } from '../core/tmdb.js?v=20261203_0939';
-import { renderServerGroups } from '../core/serverGroups.js?v=20261203_0939';
-import { continueWatchingEntries, hideFromContinueWatching, readWatchProgress, writeWatchProgress, PROGRESS_EVENT } from '../core/watchProgress.js?v=20261203_0939';
-import { openTitle, exitTitleTo } from './titlePage.js?v=20261203_0939';
-import { reachedEnd, titleFinished } from './ratePrompt.js?v=20261203_0939';
-import { getLibraryState, setWatchlist, setWatched, setRating } from '../core/library.js?v=20261203_0939';
-import { createRateStars, formatStars, starSvg } from '../core/rateStars.js?v=20261203_0939';
+} from '../core/constants.js?v=20261207_1750';
+import { showToast } from '../core/toast.js?v=20261207_1750';
+import { filteredSearchPage, inYearRange } from '../core/searchFilter.js?v=20261207_1750';
+import { buildFeedRows } from '../core/feedRows.js?v=20261207_1750';
+import { isBackgroundMediaAllowed, syncPageLock } from '../core/activity.js?v=20261207_1750';
+import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261207_1750';
+import { resumeStartTime } from '../core/resume.js?v=20261207_1750';
+import { mountNativePlayer, resolveDirectStream, prefetchDirectStream, atomicPlayerReset, setLoaderText, leaveStageFullscreen } from '../player/engine.js?v=20261207_1750';
+import { pushNavLayer, popNavLayer } from '../navigation/historyManager.js?v=20261207_1750';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261207_1750';
+import { fetchTmdb } from '../core/tmdb.js?v=20261207_1750';
+import { renderServerGroups } from '../core/serverGroups.js?v=20261207_1750';
+import { continueWatchingEntries, hideFromContinueWatching, readWatchProgress, writeWatchProgress, PROGRESS_EVENT } from '../core/watchProgress.js?v=20261207_1750';
+import { openTitle, exitTitleTo } from './titlePage.js?v=20261207_1750';
+import { reachedEnd, titleFinished } from './ratePrompt.js?v=20261207_1750';
+import { getLibraryState, setWatchlist, setWatched, setRating } from '../core/library.js?v=20261207_1750';
+import { createRateStars, formatStars, starSvg } from '../core/rateStars.js?v=20261207_1750';
 
 // --- TMDB Genres Dictionary ---
 const TMDB_GENRES = {
@@ -1757,9 +1757,7 @@ const SERIES_SERVER_OPTIONS = [
     { id: 'native_fenix',   name: 'Fenix Player (Dual Áudio)',     isNative: true, source: 'fenixflix' },
     { id: 'mgeb',          name: 'Servidor 1 (MGEB)' },
     { id: 'superflix',     name: 'Servidor 2 (SuperFlix)' },
-    { id: 'myembed',       name: 'Servidor 3 (MyEmbed)' },
-    { id: 'warezcdn',      name: 'Servidor 4 (WarezCDN)' },
-    { id: 'vsembed',       name: 'Servidor 5 (VsEmbed)' }
+    { id: 'vsembed',       name: 'Servidor 3 (VsEmbed)' }
 ];
 
 export function selectSeriesServer(server) {
