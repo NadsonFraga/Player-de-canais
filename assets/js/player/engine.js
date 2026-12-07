@@ -3,19 +3,19 @@
  * Pure player controller with zero upward imports into business or navigation modules
  */
 
-import { store } from '../core/state.js?v=20261203_0939';
-import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261203_0939';
-import { showToast } from '../core/toast.js?v=20261203_0939';
-import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261203_0939';
-import { syncToLiveEdge, updateLiveStatusBadge, setupLiveLatencySync } from './liveLatency.js?v=20261203_0939';
-import { getPlayerPrefs, setPlayerPref } from '../core/playerPrefs.js?v=20261203_0939';
-import { formatClock } from '../core/resume.js?v=20261203_0939';
-import { fetchAniSkipSegments, fetchTvSkipSegments, complementSegments } from './skipSegments.js?v=20261203_0939';
-import { liveSourceLabel } from '../core/serverGroups.js?v=20261203_0939';
-import { CLIENT_PROVIDERS, resolveClientProvider, signStreamUrl } from './clientProviders.js?v=20261203_0939';
-import { getFlagSvg, srtToVtt } from './flags.js?v=20261203_0939';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261203_0939';
-import { fetchTmdb } from '../core/tmdb.js?v=20261203_0939';
+import { store } from '../core/state.js?v=20261207_1750';
+import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261207_1750';
+import { showToast } from '../core/toast.js?v=20261207_1750';
+import { setPlaybackActiveState } from '../core/wakeLock.js?v=20261207_1750';
+import { syncToLiveEdge, updateLiveStatusBadge, setupLiveLatencySync } from './liveLatency.js?v=20261207_1750';
+import { getPlayerPrefs, setPlayerPref } from '../core/playerPrefs.js?v=20261207_1750';
+import { formatClock } from '../core/resume.js?v=20261207_1750';
+import { fetchAniSkipSegments, fetchTvSkipSegments, complementSegments } from './skipSegments.js?v=20261207_1750';
+import { liveSourceLabel } from '../core/serverGroups.js?v=20261207_1750';
+import { CLIENT_PROVIDERS, resolveClientProvider, signStreamUrl } from './clientProviders.js?v=20261207_1750';
+import { getFlagSvg, srtToVtt } from './flags.js?v=20261207_1750';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261207_1750';
+import { fetchTmdb } from '../core/tmdb.js?v=20261207_1750';
 
 // Global player references for cross-environment inspection and controls
 if (typeof window !== 'undefined') {
@@ -715,11 +715,23 @@ export function handleAllDirectSourcesFailed(onRetry = null, onContingency = nul
 }
 
 /**
- * Extracts a fresh HTTPS stream URL directly in the browser from the active EmbedTV cluster,
- * falling back to /api/resolve?type=channel when needed.
+ * Extracts a fresh stream URL via /api/resolve?type=channel first (rdembed.online + ebtv.lat),
+ * falling back to direct browser extraction from the EmbedTV cluster when needed.
  */
 async function resolveChannelLiveUrl(slug) {
     if (!slug) return "";
+    try {
+        const res = await fetch(`/api/resolve?type=channel&id=${encodeURIComponent(slug)}`);
+        if (res.ok) {
+            const data = await res.json();
+            const src = data && data.primary_source;
+            if (data && data.success && src) {
+                return src.direct_url || src.stream_url || "";
+            }
+        }
+    } catch (err) {
+        console.warn(`[TvPlayer] Falha ao resolver token dinâmico para ${slug}:`, err);
+    }
     const endpoints = [
         `https://w1.ebtv.lat/${slug}`,
         `https://w3.ebtv.lat/${slug}`,
@@ -737,18 +749,6 @@ async function resolveChannelLiveUrl(slug) {
         } catch (err) {
             // Try next mirror
         }
-    }
-    try {
-        const res = await fetch(`/api/resolve?type=channel&id=${encodeURIComponent(slug)}`);
-        if (res.ok) {
-            const data = await res.json();
-            const src = data && data.primary_source;
-            if (data && data.success && src) {
-                return src.direct_url || src.stream_url || "";
-            }
-        }
-    } catch (err) {
-        console.warn(`[TvPlayer] Falha ao resolver token dinâmico para ${slug}:`, err);
     }
     return "";
 }
@@ -860,11 +860,13 @@ export async function mountTvDirectStream(channelData, sourceIndex = 0, onAllDir
             if (freshUrl && freshUrl !== rawUrl) {
                 console.log(`[TvPlayer] Auto-cura bem sucedida para ${currentSource.slug}:`, freshUrl);
                 currentSource.url = freshUrl;
-                const altPrefixes = ["83bd6be8efcaa9e14801e99e469801a4", "5eae58763dcbe2a0584afac0ef91415a", "52d080a3e172c33fd6886a37e7"];
-                let altIdx = 1;
-                for (let s = currentIndex + 1; s < sources.length && altIdx < altPrefixes.length; s++) {
-                    if (sources[s] && sources[s].slug === currentSource.slug && (sources[s].url || "").includes("cloudfront-net.lat")) {
-                        sources[s].url = freshUrl.replace(/https:\/\/[^.]+\./, `https://${altPrefixes[altIdx++]}.`);
+                if (freshUrl.includes("cloudfront-net.lat")) {
+                    const altPrefixes = ["83bd6be8efcaa9e14801e99e469801a4", "5eae58763dcbe2a0584afac0ef91415a", "52d080a3e172c33fd6886a37e7"];
+                    let altIdx = 1;
+                    for (let s = currentIndex + 1; s < sources.length && altIdx < altPrefixes.length; s++) {
+                        if (sources[s] && sources[s].slug === currentSource.slug && (sources[s].url || "").includes("cloudfront-net.lat")) {
+                            sources[s].url = freshUrl.replace(/https:\/\/[^.]+\./, `https://${altPrefixes[altIdx++]}.`);
+                        }
                     }
                 }
                 mountTvDirectStream(channelData, currentIndex, onAllDirectFailed, onSourceChanged, false);

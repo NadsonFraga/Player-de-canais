@@ -2097,8 +2097,15 @@ class DevAPIHandler(http.server.SimpleHTTPRequestHandler):
             except Exception as e:
                 live_data, err = None, str(e)
             if live_data and live_data.get("primary_url"):
-                proxy_base = f"{self.server_origin}/api/stream"
-                proxied_url = proxied_stream_url(proxy_base, stream_key, live_data["primary_url"], "", origin="")
+                needs_proxy = bool(live_data.get("needs_proxy"))
+                proxied_url = proxied_stream_url(
+                    proxy_base,
+                    stream_key,
+                    live_data["primary_url"],
+                    live_data.get("referer", ""),
+                    origin=live_data.get("origin", ""),
+                )
+                direct_url = None if needs_proxy else live_data["primary_url"]
                 self.send_json(200, {
                     "success": True,
                     "category": "channel",
@@ -2106,8 +2113,8 @@ class DevAPIHandler(http.server.SimpleHTTPRequestHandler):
                     "primary_source": {
                         "label": "Servidor 1 (Ao Vivo)",
                         "type": "hls",
-                        "stream_url": live_data["primary_url"],
-                        "direct_url": live_data["primary_url"],
+                        "stream_url": proxied_url if needs_proxy else live_data["primary_url"],
+                        "direct_url": direct_url,
                         "proxied_url": proxied_url,
                         "quality": 1080,
                         "alive": True
