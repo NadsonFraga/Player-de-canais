@@ -3,13 +3,13 @@
  * Fetches and renders match schedule feeds with team crest resolution and custom team picker
  */
 
-import { store } from '../core/state.js?v=20261207_1750';
-import { FAVORITE_TEAM_KEY, KNOWN_TEAM_CRESTS, GITHUB_RAW_FEED_URL } from '../core/constants.js?v=20261207_1750';
-import { getUiSvg } from '../core/icons.js?v=20261207_1750';
-import { storageKey } from '../core/profileStore.js?v=20261207_1750';
-import { showToast } from '../core/toast.js?v=20261207_1750';
-import { pushNavLayer, popNavLayer } from '../navigation/historyManager.js?v=20261207_1750';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261207_1750';
+import { store } from '../core/state.js?v=20261208_1640';
+import { FAVORITE_TEAM_KEY, KNOWN_TEAM_CRESTS, GITHUB_RAW_FEED_URL } from '../core/constants.js?v=20261208_1640';
+import { getUiSvg } from '../core/icons.js?v=20261208_1640';
+import { storageKey } from '../core/profileStore.js?v=20261208_1640';
+import { showToast } from '../core/toast.js?v=20261208_1640';
+import { pushNavLayer, popNavLayer } from '../navigation/historyManager.js?v=20261208_1640';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261208_1640';
 
 let matchesRefreshTimer = null;
 let isTeamModalInitialized = false;

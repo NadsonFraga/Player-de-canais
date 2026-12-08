@@ -3,8 +3,8 @@
  * Purely DOM-based spatial navigation with Euclidean 2D distance calculation
  */
 
-import { store } from '../core/state.js?v=20261207_1750';
-import { handleBackButton } from './historyManager.js?v=20261207_1750';
+import { store } from '../core/state.js?v=20261208_1640';
+import { handleBackButton } from './historyManager.js?v=20261208_1640';
 
 export function setupTvRemoteNavigation() {
     function getFocusableElements() {
