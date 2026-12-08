@@ -3,29 +3,29 @@
  * Coordinates core state, modular engines, navigation, and exposes TvzinhaActions
  */
 
-import { store } from './core/state.js?v=20261207_1750';
-import { showToast } from './core/toast.js?v=20261207_1750';
-import { TMDB_CACHE_KEY, TMDB_SERIES_CACHE_KEY, TMDB_ANIMES_CACHE_KEY } from './core/constants.js?v=20261207_1750';
-import { initChannelsCatalog, selectChannelByName, renderChannelGridCards, renderHomeView } from './modules/channels.js?v=20261207_1750';
-import { renderMatchesSection, openTeamSelectModal, closeTeamSelectModal } from './modules/sports.js?v=20261207_1750';
-import { runWhenHomeIdle } from './core/activity.js?v=20261207_1750';
-import { initMoviesView, resetMoviesViewState } from './modules/movies.js?v=20261207_1750';
-import { initSeriesView, initAnimesView, playSeriesEpisode, stopSeriesPlayer, renderHomeContinueWatching, resetSeriesViewState, resetAnimesViewState } from './modules/series.js?v=20261207_1750';
-import { setupSpaNavigation, switchAppView, closeMobileMenu, registerViewHook } from './navigation/router.js?v=20261207_1750';
-import { setupTvRemoteNavigation } from './navigation/remote.js?v=20261207_1750';
-import { initHistoryManager, pushNavLayer, popNavLayer, handleBackButton } from './navigation/historyManager.js?v=20261207_1750';
-import { initHomeView, refreshHomeContent } from './modules/home.js?v=20261207_1750';
-import { preloadPlayerLibs } from './player/engine.js?v=20261207_1750';
-import { setupSiteFooter } from './modules/footer.js?v=20261207_1750';
-import { setupTitlePage, openTitle, titleBack, closeTitlePage, readTitleFromAddress } from './modules/titlePage.js?v=20261207_1750';
-import { setupHeader, openSearch } from './modules/header.js?v=20261207_1750';
-import { setupCollection, renderCollection, openCollection } from './modules/collection.js?v=20261207_1750';
-import { setupAccountPage, openAccountPage } from './modules/accountPage.js?v=20261207_1750';
-import { refreshAccount } from './core/account.js?v=20261207_1750';
-import { setupProfilePage, checkProfileOnStart, openProfilePicker } from './modules/profilePage.js?v=20261207_1750';
-import { setupSync, syncNow } from './core/sync.js?v=20261207_1750';
-import { setupSettingsPage, openSettingsPage } from './modules/settingsPage.js?v=20261207_1750';
-import { installImageFallbacks } from './core/imageFallback.js?v=20261207_1750';
+import { store } from './core/state.js?v=20261208_1640';
+import { showToast } from './core/toast.js?v=20261208_1640';
+import { TMDB_CACHE_KEY, TMDB_SERIES_CACHE_KEY, TMDB_ANIMES_CACHE_KEY } from './core/constants.js?v=20261208_1640';
+import { initChannelsCatalog, selectChannelByName, renderChannelGridCards, renderHomeView } from './modules/channels.js?v=20261208_1640';
+import { renderMatchesSection, openTeamSelectModal, closeTeamSelectModal } from './modules/sports.js?v=20261208_1640';
+import { runWhenHomeIdle } from './core/activity.js?v=20261208_1640';
+import { initMoviesView, resetMoviesViewState } from './modules/movies.js?v=20261208_1640';
+import { initSeriesView, initAnimesView, playSeriesEpisode, stopSeriesPlayer, renderHomeContinueWatching, resetSeriesViewState, resetAnimesViewState } from './modules/series.js?v=20261208_1640';
+import { setupSpaNavigation, switchAppView, closeMobileMenu, registerViewHook } from './navigation/router.js?v=20261208_1640';
+import { setupTvRemoteNavigation } from './navigation/remote.js?v=20261208_1640';
+import { initHistoryManager, pushNavLayer, popNavLayer, handleBackButton } from './navigation/historyManager.js?v=20261208_1640';
+import { initHomeView, refreshHomeContent } from './modules/home.js?v=20261208_1640';
+import { preloadPlayerLibs } from './player/engine.js?v=20261208_1640';
+import { setupSiteFooter } from './modules/footer.js?v=20261208_1640';
+import { setupTitlePage, openTitle, titleBack, closeTitlePage, readTitleFromAddress } from './modules/titlePage.js?v=20261208_1640';
+import { setupHeader, openSearch } from './modules/header.js?v=20261208_1640';
+import { setupCollection, renderCollection, openCollection } from './modules/collection.js?v=20261208_1640';
+import { setupAccountPage, openAccountPage } from './modules/accountPage.js?v=20261208_1640';
+import { refreshAccount } from './core/account.js?v=20261208_1640';
+import { setupProfilePage, checkProfileOnStart, openProfilePicker } from './modules/profilePage.js?v=20261208_1640';
+import { setupSync, syncNow } from './core/sync.js?v=20261208_1640';
+import { setupSettingsPage, openSettingsPage } from './modules/settingsPage.js?v=20261208_1640';
+import { installImageFallbacks } from './core/imageFallback.js?v=20261208_1640';
 
 // Setup Adblock & DNS Disclaimer Modal
 const ADBLOCK_STORAGE_KEY = 'tvzinha_adblock_ack_timestamp';

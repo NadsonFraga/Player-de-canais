@@ -10,21 +10,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/b6418495939ef77c31c26dbf47b2a040/error.txt",
-          "slug": "globosp",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/b6418495939ef77c31c26dbf47b2a040/error.txt",
-          "slug": "globosp",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/b6418495939ef77c31c26dbf47b2a040/error.txt",
-          "slug": "globosp",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "globosp"
         }
       ],
       "contingency": {
@@ -39,21 +26,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/53acf18d511449113a624c6bf8453162/error.txt",
-          "slug": "bandsp",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/53acf18d511449113a624c6bf8453162/error.txt",
-          "slug": "bandsp",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/53acf18d511449113a624c6bf8453162/error.txt",
-          "slug": "bandsp",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "bandsp"
         },
         {
           "name": "Servidor 4 (MultTV Direct)",
@@ -73,21 +47,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/ab494c585a711687d5fcc56c31395523/error.txt",
-          "slug": "sbt",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/ab494c585a711687d5fcc56c31395523/error.txt",
-          "slug": "sbt",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/ab494c585a711687d5fcc56c31395523/error.txt",
-          "slug": "sbt",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "sbt"
         },
         {
           "name": "Servidor 4 (MaisSBT Oficial)",
@@ -114,21 +75,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/6721845c4c6b20f03f2a48478ca55f05/error.txt",
-          "slug": "recordsp",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/6721845c4c6b20f03f2a48478ca55f05/error.txt",
-          "slug": "recordsp",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/6721845c4c6b20f03f2a48478ca55f05/error.txt",
-          "slug": "recordsp",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "recordsp"
         },
         {
           "name": "Servidor 4 (JMVStream)",
@@ -163,22 +111,9 @@ export const FALLBACK_CHANNELS = {
           "cdn": "CDN Oficial"
         },
         {
-          "name": "Servidor 2 (Direct CDN)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/9cea14569201a7fad301f4915ffd2cce/error.txt",
-          "slug": "recordnews",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 3 (Direct CDN)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/9cea14569201a7fad301f4915ffd2cce/error.txt",
-          "slug": "recordnews",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 4 (Direct CDN)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/9cea14569201a7fad301f4915ffd2cce/error.txt",
-          "slug": "recordnews",
-          "cdn": "CDN 3"
+          "name": "Servidor 2 (Dinâmico)",
+          "url": "",
+          "slug": "recordnews"
         }
       ],
       "contingency": {
@@ -216,21 +151,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/98b61ec19e3d812c5b51861f1ace2779/error.txt",
-          "slug": "sportv",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/98b61ec19e3d812c5b51861f1ace2779/error.txt",
-          "slug": "sportv",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/98b61ec19e3d812c5b51861f1ace2779/error.txt",
-          "slug": "sportv",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "sportv"
         }
       ],
       "contingency": {
@@ -243,21 +165,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/90091db0ccaeb99b131927f0437bb38e/error.txt",
-          "slug": "sportv2",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/90091db0ccaeb99b131927f0437bb38e/error.txt",
-          "slug": "sportv2",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/90091db0ccaeb99b131927f0437bb38e/error.txt",
-          "slug": "sportv2",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "sportv2"
         }
       ],
       "contingency": {
@@ -269,21 +178,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/6e6f11aa17ceb5720963cf2607badbaf/error.txt",
-          "slug": "sportv3",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/6e6f11aa17ceb5720963cf2607badbaf/error.txt",
-          "slug": "sportv3",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/6e6f11aa17ceb5720963cf2607badbaf/error.txt",
-          "slug": "sportv3",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "sportv3"
         }
       ],
       "contingency": {
@@ -296,21 +192,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/18efea9118bb6a7c42d25b46aa8ac393/error.txt",
-          "slug": "premiere",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/18efea9118bb6a7c42d25b46aa8ac393/error.txt",
-          "slug": "premiere",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/18efea9118bb6a7c42d25b46aa8ac393/error.txt",
-          "slug": "premiere",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "premiere"
         }
       ],
       "contingency": {
@@ -323,21 +206,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/f7e3044affe64ee8b97e42a7cfff5647/error.txt",
-          "slug": "premiere2",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/f7e3044affe64ee8b97e42a7cfff5647/error.txt",
-          "slug": "premiere2",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/f7e3044affe64ee8b97e42a7cfff5647/error.txt",
-          "slug": "premiere2",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "premiere-2"
         }
       ],
       "contingency": {
@@ -349,21 +219,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/fd95751e16eace6b12afe241eb0e78b4/error.txt",
-          "slug": "premiere3",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/fd95751e16eace6b12afe241eb0e78b4/error.txt",
-          "slug": "premiere3",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/fd95751e16eace6b12afe241eb0e78b4/error.txt",
-          "slug": "premiere3",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "premiere-3"
         }
       ],
       "contingency": {
@@ -375,21 +232,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/54665a601eb9595330f566c62af07788/error.txt",
-          "slug": "premiere4",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/54665a601eb9595330f566c62af07788/error.txt",
-          "slug": "premiere4",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/54665a601eb9595330f566c62af07788/error.txt",
-          "slug": "premiere4",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "premiere-4"
         }
       ],
       "contingency": {
@@ -401,21 +245,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/de7b071c1b1f817bd3131a13e9a9eeb4/error.txt",
-          "slug": "premiere5",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/de7b071c1b1f817bd3131a13e9a9eeb4/error.txt",
-          "slug": "premiere5",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/de7b071c1b1f817bd3131a13e9a9eeb4/error.txt",
-          "slug": "premiere5",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "premiere-5"
         }
       ],
       "contingency": {
@@ -427,21 +258,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/eebc5496df836049335a062d59410a76/error.txt",
-          "slug": "premiere6",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/eebc5496df836049335a062d59410a76/error.txt",
-          "slug": "premiere6",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/eebc5496df836049335a062d59410a76/error.txt",
-          "slug": "premiere6",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "premiere-6"
         }
       ],
       "contingency": {
@@ -453,21 +271,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/18efea9118bb6a7c42d25b46aa8ac393/error.txt",
-          "slug": "premiere",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/18efea9118bb6a7c42d25b46aa8ac393/error.txt",
-          "slug": "premiere",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/18efea9118bb6a7c42d25b46aa8ac393/error.txt",
-          "slug": "premiere",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "premiere"
         }
       ],
       "contingency": {
@@ -480,21 +285,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/ef01b751262fa161e5c65c3d50b2f871/error.txt",
-          "slug": "bandsports",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/ef01b751262fa161e5c65c3d50b2f871/error.txt",
-          "slug": "bandsports",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/ef01b751262fa161e5c65c3d50b2f871/error.txt",
-          "slug": "bandsports",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "bandsports"
         }
       ],
       "contingency": {
@@ -506,21 +298,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/519b86f60e92e40fa0b7c4268cf3c4b5/error.txt",
-          "slug": "combate",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/519b86f60e92e40fa0b7c4268cf3c4b5/error.txt",
-          "slug": "combate",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/519b86f60e92e40fa0b7c4268cf3c4b5/error.txt",
-          "slug": "combate",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "combate"
         }
       ],
       "contingency": {
@@ -532,21 +311,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/21cd651b45d777f5be1be55072a8e07c/error.txt",
-          "slug": "ufcfightpass",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/21cd651b45d777f5be1be55072a8e07c/error.txt",
-          "slug": "ufcfightpass",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/21cd651b45d777f5be1be55072a8e07c/error.txt",
-          "slug": "ufcfightpass",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "ufcfightpass"
         }
       ],
       "contingency": {
@@ -559,21 +325,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/c4032c60f4123b2e63f6c83c948e245a/error.txt",
-          "slug": "xsports",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/c4032c60f4123b2e63f6c83c948e245a/error.txt",
-          "slug": "xsports",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/c4032c60f4123b2e63f6c83c948e245a/error.txt",
-          "slug": "xsports",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "xsports"
         }
       ],
       "contingency": {
@@ -586,25 +339,64 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/ef01b751262fa161e5c65c3d50b2f871/error.txt",
-          "slug": "bandsports",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/ef01b751262fa161e5c65c3d50b2f871/error.txt",
-          "slug": "bandsports",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/ef01b751262fa161e5c65c3d50b2f871/error.txt",
-          "slug": "bandsports",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "bandsports"
         }
       ],
       "contingency": {
         "Servidor Alternativo (EmbedTV)": "https://w1.ebtv.lat/bandsports"
+      }
+    },
+    "ESPN": {
+      "status": "ONLINE",
+      "sources": [
+        {
+          "name": "Servidor 1 (Principal)",
+          "url": "",
+          "slug": "espn"
+        }
+      ],
+      "contingency": {
+        "Servidor Alternativo (RD)": "https://rdembed.online/espn"
+      }
+    },
+    "ESPN 2": {
+      "status": "ONLINE",
+      "sources": [
+        {
+          "name": "Servidor 1 (Principal)",
+          "url": "",
+          "slug": "espn2"
+        }
+      ],
+      "contingency": {
+        "Servidor Alternativo (RD)": "https://rdembed.online/espn2"
+      }
+    },
+    "ESPN 3": {
+      "status": "ONLINE",
+      "sources": [
+        {
+          "name": "Servidor 1 (Principal)",
+          "url": "",
+          "slug": "espn3"
+        }
+      ],
+      "contingency": {
+        "Servidor Alternativo (RD)": "https://rdembed.online/espn3"
+      }
+    },
+    "ESPN 4": {
+      "status": "ONLINE",
+      "sources": [
+        {
+          "name": "Servidor 1 (Principal)",
+          "url": "",
+          "slug": "espn4"
+        }
+      ],
+      "contingency": {
+        "Servidor Alternativo (RD)": "https://rdembed.online/espn4"
       }
     }
   },
@@ -614,21 +406,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/9770e4ae671c5e8d401bc5051509bbbc/error.txt",
-          "slug": "hbo",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/9770e4ae671c5e8d401bc5051509bbbc/error.txt",
-          "slug": "hbo",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/9770e4ae671c5e8d401bc5051509bbbc/error.txt",
-          "slug": "hbo",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "hbo"
         }
       ],
       "contingency": {
@@ -640,21 +419,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/9295c092ebd1c1e62e27cdd48bc06338/error.txt",
-          "slug": "hbo2",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/9295c092ebd1c1e62e27cdd48bc06338/error.txt",
-          "slug": "hbo2",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/9295c092ebd1c1e62e27cdd48bc06338/error.txt",
-          "slug": "hbo2",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "hbo2"
         }
       ],
       "contingency": {
@@ -666,21 +432,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/86293e70915629e1262fc51743c78f43/error.txt",
-          "slug": "hboplus",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/86293e70915629e1262fc51743c78f43/error.txt",
-          "slug": "hboplus",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/86293e70915629e1262fc51743c78f43/error.txt",
-          "slug": "hboplus",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "hboplus"
         }
       ],
       "contingency": {
@@ -692,21 +445,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/90c51deb32a8e78032943a42c20f0626/error.txt",
-          "slug": "hbofamily",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/90c51deb32a8e78032943a42c20f0626/error.txt",
-          "slug": "hbofamily",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/90c51deb32a8e78032943a42c20f0626/error.txt",
-          "slug": "hbofamily",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "hbofamily"
         }
       ],
       "contingency": {
@@ -718,21 +458,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/a459279e7f6f0f951c17fa0bf2b11377/error.txt",
-          "slug": "disneyplus1",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/a459279e7f6f0f951c17fa0bf2b11377/error.txt",
-          "slug": "disneyplus1",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/a459279e7f6f0f951c17fa0bf2b11377/error.txt",
-          "slug": "disneyplus1",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "disneyplus1"
         }
       ],
       "contingency": {
@@ -747,21 +474,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/d68d9b6d6850e3d6a713c2c82d73e4d6/error.txt",
-          "slug": "max1",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/d68d9b6d6850e3d6a713c2c82d73e4d6/error.txt",
-          "slug": "max1",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/d68d9b6d6850e3d6a713c2c82d73e4d6/error.txt",
-          "slug": "max1",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "max1"
         }
       ],
       "contingency": {
@@ -776,21 +490,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/268349aa429cc49fa2ebf2231d83a20c/error.txt",
-          "slug": "paramountplus",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/268349aa429cc49fa2ebf2231d83a20c/error.txt",
-          "slug": "paramountplus",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/268349aa429cc49fa2ebf2231d83a20c/error.txt",
-          "slug": "paramountplus",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "paramount"
         }
       ],
       "contingency": {
@@ -805,21 +506,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/969f0af8d8f53e9990c639c1837c350d/error.txt",
-          "slug": "primevideo",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/969f0af8d8f53e9990c639c1837c350d/error.txt",
-          "slug": "primevideo",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/969f0af8d8f53e9990c639c1837c350d/error.txt",
-          "slug": "primevideo",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "primevideo"
         }
       ],
       "contingency": {
@@ -833,21 +521,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/b76d5b9feb7a336eb9251231460d95c3/error.txt",
-          "slug": "telecinepremium",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/b76d5b9feb7a336eb9251231460d95c3/error.txt",
-          "slug": "telecinepremium",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/b76d5b9feb7a336eb9251231460d95c3/error.txt",
-          "slug": "telecinepremium",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "telecinepremium"
         }
       ],
       "contingency": {
@@ -859,21 +534,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/698f8b2dd4a3cbbfbaea3e37b3e87ba7/error.txt",
-          "slug": "telecineaction",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/698f8b2dd4a3cbbfbaea3e37b3e87ba7/error.txt",
-          "slug": "telecineaction",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/698f8b2dd4a3cbbfbaea3e37b3e87ba7/error.txt",
-          "slug": "telecineaction",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "telecineaction"
         }
       ],
       "contingency": {
@@ -885,21 +547,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/d8de684f0ad11933ea31c3d8d1a976be/error.txt",
-          "slug": "telecinepipoca",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/d8de684f0ad11933ea31c3d8d1a976be/error.txt",
-          "slug": "telecinepipoca",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/d8de684f0ad11933ea31c3d8d1a976be/error.txt",
-          "slug": "telecinepipoca",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "telecinepipoca"
         }
       ],
       "contingency": {
@@ -911,21 +560,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/0f52d6ef06267aec153771a1d914ee51/error.txt",
-          "slug": "telecinefun",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/0f52d6ef06267aec153771a1d914ee51/error.txt",
-          "slug": "telecinefun",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/0f52d6ef06267aec153771a1d914ee51/error.txt",
-          "slug": "telecinefun",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "telecinefun"
         }
       ],
       "contingency": {
@@ -937,21 +573,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/0d0773d422d5ede90b99340b1058a789/error.txt",
-          "slug": "telecinetouch",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/0d0773d422d5ede90b99340b1058a789/error.txt",
-          "slug": "telecinetouch",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/0d0773d422d5ede90b99340b1058a789/error.txt",
-          "slug": "telecinetouch",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "telecinetouch"
         }
       ],
       "contingency": {
@@ -963,21 +586,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/0b00bb43958a4388c9d5e662cd020a57/error.txt",
-          "slug": "telecinecult",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/0b00bb43958a4388c9d5e662cd020a57/error.txt",
-          "slug": "telecinecult",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/0b00bb43958a4388c9d5e662cd020a57/error.txt",
-          "slug": "telecinecult",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "telecinecult"
         }
       ],
       "contingency": {
@@ -989,21 +599,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/d1ecd62f865b0b21de2e03c570cbb7c3/error.txt",
-          "slug": "megapix",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/d1ecd62f865b0b21de2e03c570cbb7c3/error.txt",
-          "slug": "megapix",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/d1ecd62f865b0b21de2e03c570cbb7c3/error.txt",
-          "slug": "megapix",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "megapix"
         }
       ],
       "contingency": {
@@ -1015,21 +612,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/cdcfe2b37ec1c6b247090ca1c751aa4a/error.txt",
-          "slug": "tntseries",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/cdcfe2b37ec1c6b247090ca1c751aa4a/error.txt",
-          "slug": "tntseries",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/cdcfe2b37ec1c6b247090ca1c751aa4a/error.txt",
-          "slug": "tntseries",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "tntseries"
         }
       ],
       "contingency": {
@@ -1041,25 +625,38 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/2a387068ab8e2d212a9a0ac7dfb7f075/error.txt",
-          "slug": "tntnovelas",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/2a387068ab8e2d212a9a0ac7dfb7f075/error.txt",
-          "slug": "tntnovelas",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/2a387068ab8e2d212a9a0ac7dfb7f075/error.txt",
-          "slug": "tntnovelas",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "tntnovelas"
         }
       ],
       "contingency": {
         "Servidor Alternativo (EmbedTV)": "https://w1.ebtv.lat/tntnovelas"
+      }
+    },
+    "TNT": {
+      "status": "ONLINE",
+      "sources": [
+        {
+          "name": "Servidor 1 (Principal)",
+          "url": "",
+          "slug": "tnt"
+        }
+      ],
+      "contingency": {
+        "Servidor Alternativo (RD)": "https://rdembed.online/tnt"
+      }
+    },
+    "Warner Channel": {
+      "status": "ONLINE",
+      "sources": [
+        {
+          "name": "Servidor 1 (Principal)",
+          "url": "",
+          "slug": "warner"
+        }
+      ],
+      "contingency": {
+        "Servidor Alternativo (RD)": "https://rdembed.online/warner"
       }
     }
   },
@@ -1069,21 +666,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/70a0c069ea411b2c13b5b7fc59a6bde4/error.txt",
-          "slug": "cartoonnetwork",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/70a0c069ea411b2c13b5b7fc59a6bde4/error.txt",
-          "slug": "cartoonnetwork",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/70a0c069ea411b2c13b5b7fc59a6bde4/error.txt",
-          "slug": "cartoonnetwork",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "cartoonnetwork"
         }
       ],
       "contingency": {
@@ -1095,21 +679,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/579c4af40d34a698a92c23f997cfd184/error.txt",
-          "slug": "cartoonito",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/579c4af40d34a698a92c23f997cfd184/error.txt",
-          "slug": "cartoonito",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/579c4af40d34a698a92c23f997cfd184/error.txt",
-          "slug": "cartoonito",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "cartoonito"
         }
       ],
       "contingency": {
@@ -1121,21 +692,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/579c4af40d34a698a92c23f997cfd184/error.txt",
-          "slug": "cartoonito",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/579c4af40d34a698a92c23f997cfd184/error.txt",
-          "slug": "cartoonito",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/579c4af40d34a698a92c23f997cfd184/error.txt",
-          "slug": "cartoonito",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "cartoonito"
         }
       ],
       "contingency": {
@@ -1162,21 +720,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/ceb703c756e60c9dc3f87e216b9cb7a6/error.txt",
-          "slug": "discoverykids",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/ceb703c756e60c9dc3f87e216b9cb7a6/error.txt",
-          "slug": "discoverykids",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/ceb703c756e60c9dc3f87e216b9cb7a6/error.txt",
-          "slug": "discoverykids",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "discoverykids"
         }
       ],
       "contingency": {
@@ -1188,21 +733,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/115773c8face8e7f451cee28fa8db042/error.txt",
-          "slug": "gloob",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/115773c8face8e7f451cee28fa8db042/error.txt",
-          "slug": "gloob",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/115773c8face8e7f451cee28fa8db042/error.txt",
-          "slug": "gloob",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "gloob"
         }
       ],
       "contingency": {
@@ -1216,21 +748,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/9f14d14142bed3a38256005dd03e7997/error.txt",
-          "slug": "discoverychannel",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/9f14d14142bed3a38256005dd03e7997/error.txt",
-          "slug": "discoverychannel",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/9f14d14142bed3a38256005dd03e7997/error.txt",
-          "slug": "discoverychannel",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "discoverychannel"
         }
       ],
       "contingency": {
@@ -1242,21 +761,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/147848da23efc65425867c3bb6ac9c45/error.txt",
-          "slug": "animalplanet",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/147848da23efc65425867c3bb6ac9c45/error.txt",
-          "slug": "animalplanet",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/147848da23efc65425867c3bb6ac9c45/error.txt",
-          "slug": "animalplanet",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "animalplanet"
         }
       ],
       "contingency": {
@@ -1268,21 +774,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/8ddd36acdd1c8918fa867188ba408295/error.txt",
-          "slug": "globonews",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/8ddd36acdd1c8918fa867188ba408295/error.txt",
-          "slug": "globonews",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/8ddd36acdd1c8918fa867188ba408295/error.txt",
-          "slug": "globonews",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "globonews"
         }
       ],
       "contingency": {
@@ -1295,21 +788,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/bd26b137247d6ffbf1c999a22dd0aca2/error.txt",
-          "slug": "bandnews",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/bd26b137247d6ffbf1c999a22dd0aca2/error.txt",
-          "slug": "bandnews",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/bd26b137247d6ffbf1c999a22dd0aca2/error.txt",
-          "slug": "bandnews",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "bandnews"
         }
       ],
       "contingency": {
@@ -1321,21 +801,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/92daa8876c905303f473c82e5b473a33/error.txt",
-          "slug": "multishow",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/92daa8876c905303f473c82e5b473a33/error.txt",
-          "slug": "multishow",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/92daa8876c905303f473c82e5b473a33/error.txt",
-          "slug": "multishow",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "multishow"
         }
       ],
       "contingency": {
@@ -1347,21 +814,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/1f8721f4d2f7fad4127c355d8632c402/error.txt",
-          "slug": "mtv",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/1f8721f4d2f7fad4127c355d8632c402/error.txt",
-          "slug": "mtv",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/1f8721f4d2f7fad4127c355d8632c402/error.txt",
-          "slug": "mtv",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "mtv"
         }
       ],
       "contingency": {
@@ -1373,21 +827,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/91fdd66ffb9d5f162e14fa4d10f78b74/error.txt",
-          "slug": "cnnbrasil",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/91fdd66ffb9d5f162e14fa4d10f78b74/error.txt",
-          "slug": "cnnbrasil",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/91fdd66ffb9d5f162e14fa4d10f78b74/error.txt",
-          "slug": "cnnbrasil",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "cnnbrasil"
         },
         {
           "name": "Servidor 4 (Oficial Cloudfront HEVC)",
@@ -1407,21 +848,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/4b8b6bd8bb43ff6aefcd7c6812baf351/error.txt",
-          "slug": "24h_chaves",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/4b8b6bd8bb43ff6aefcd7c6812baf351/error.txt",
-          "slug": "24h_chaves",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/4b8b6bd8bb43ff6aefcd7c6812baf351/error.txt",
-          "slug": "24h_chaves",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "24h_chaves"
         }
       ],
       "contingency": {
@@ -1433,21 +861,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/4980323ad2fce0fb10075efab85e8ba9/error.txt",
-          "slug": "24h_dragonball",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/4980323ad2fce0fb10075efab85e8ba9/error.txt",
-          "slug": "24h_dragonball",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/4980323ad2fce0fb10075efab85e8ba9/error.txt",
-          "slug": "24h_dragonball",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "24h_dragonball"
         }
       ],
       "contingency": {
@@ -1464,22 +879,9 @@ export const FALLBACK_CHANNELS = {
           "cdn": "Pluto TV"
         },
         {
-          "name": "Servidor 2 (Direct CDN)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/a7baad45bf9b95323797e2a74db1fad1/error.txt",
-          "slug": "24h_naruto",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 3 (Direct CDN)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/a7baad45bf9b95323797e2a74db1fad1/error.txt",
-          "slug": "24h_naruto",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 4 (Direct CDN)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/a7baad45bf9b95323797e2a74db1fad1/error.txt",
-          "slug": "24h_naruto",
-          "cdn": "CDN 3"
+          "name": "Servidor 2 (Dinâmico)",
+          "url": "",
+          "slug": "24h_naruto"
         }
       ],
       "contingency": {
@@ -1491,21 +893,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/311062dac9476a43e1a8e9bad98c7203/error.txt",
-          "slug": "24h_simpsons",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/311062dac9476a43e1a8e9bad98c7203/error.txt",
-          "slug": "24h_simpsons",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/311062dac9476a43e1a8e9bad98c7203/error.txt",
-          "slug": "24h_simpsons",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "24h_simpsons"
         }
       ],
       "contingency": {
@@ -1517,21 +906,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/5bf7c5599999ce0124efdcdab2ad94b2/error.txt",
-          "slug": "24h_picapau",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/5bf7c5599999ce0124efdcdab2ad94b2/error.txt",
-          "slug": "24h_picapau",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/5bf7c5599999ce0124efdcdab2ad94b2/error.txt",
-          "slug": "24h_picapau",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "24h_picapau"
         }
       ],
       "contingency": {
@@ -1543,21 +919,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/8352b6dbda5d5ab132a7015c3b8407f0/error.txt",
-          "slug": "24h_friends",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/8352b6dbda5d5ab132a7015c3b8407f0/error.txt",
-          "slug": "24h_friends",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/8352b6dbda5d5ab132a7015c3b8407f0/error.txt",
-          "slug": "24h_friends",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "24h_friends"
         }
       ],
       "contingency": {
@@ -1569,21 +932,8 @@ export const FALLBACK_CHANNELS = {
       "sources": [
         {
           "name": "Servidor 1 (Principal)",
-          "url": "https://83bd6be8efcaa9e14801e99e469801a4.sv-nl-05-cloudfront-net.lat/stream/2fb36348e7f6eb550f23ac2f34bd1120/error.txt",
-          "slug": "24h_odeiachris",
-          "cdn": "CDN 1"
-        },
-        {
-          "name": "Servidor 2 (Backup)",
-          "url": "https://5eae58763dcbe2a0584afac0ef91415a.sv-nl-05-cloudfront-net.lat/stream/2fb36348e7f6eb550f23ac2f34bd1120/error.txt",
-          "slug": "24h_odeiachris",
-          "cdn": "CDN 2"
-        },
-        {
-          "name": "Servidor 3 (Reserva)",
-          "url": "https://52d080a3e172c33fd6886a37e7.sv-nl-05-cloudfront-net.lat/stream/2fb36348e7f6eb550f23ac2f34bd1120/error.txt",
-          "slug": "24h_odeiachris",
-          "cdn": "CDN 3"
+          "url": "",
+          "slug": "24h_odeiachris"
         }
       ],
       "contingency": {
