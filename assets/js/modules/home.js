@@ -4,8 +4,8 @@
  * and quick-navigation portals for Movies, Series, Animes, and Live Channels.
  */
 
-import { store } from '../core/state.js?v=20261208_1743';
-import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261208_1743';
+import { store } from '../core/state.js?v=20261209_1726';
+import { escapeHtml, escapeAttr } from '../core/sanitize.js?v=20261209_1726';
 import {
     TMDB_IMG_W500,
     TMDB_IMG_ORIGINAL,
@@ -14,14 +14,14 @@ import {
     TMDB_CACHE_KEY,
     TMDB_SERIES_CACHE_KEY,
     TMDB_ANIMES_CACHE_KEY
-} from '../core/constants.js?v=20261208_1743';
-import { isBackgroundMediaAllowed } from '../core/activity.js?v=20261208_1743';
-import { switchAppView } from '../navigation/router.js?v=20261208_1743';
-import { fetchTmdbEndpoint } from './movies.js?v=20261208_1743';
-import { fetchSeriesEndpoint } from './series.js?v=20261208_1743';
-import { openTitle } from './titlePage.js?v=20261208_1743';
-import { selectChannelByName } from './channels.js?v=20261208_1743';
-import { getChannelLogoSrc, createLogoBadgeHtml, createChannelCardLogoHtml } from '../core/icons.js?v=20261208_1743';
+} from '../core/constants.js?v=20261209_1726';
+import { isBackgroundMediaAllowed } from '../core/activity.js?v=20261209_1726';
+import { switchAppView } from '../navigation/router.js?v=20261209_1726';
+import { fetchTmdbEndpoint } from './movies.js?v=20261209_1726';
+import { fetchSeriesEndpoint } from './series.js?v=20261209_1726';
+import { openTitle } from './titlePage.js?v=20261209_1726';
+import { selectChannelByName } from './channels.js?v=20261209_1726';
+import { getChannelLogoSrc, createLogoBadgeHtml, createChannelCardLogoHtml } from '../core/icons.js?v=20261209_1726';
 
 const TMDB_GENRES = {
     28: "Ação", 12: "Aventura", 16: "Animação", 35: "Comédia", 80: "Crime",

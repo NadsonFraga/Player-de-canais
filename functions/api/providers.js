@@ -79,31 +79,41 @@ export async function resolveFenixFlix({ id, imdbId, type, season = 1, episode =
     }
   };
 
-  const tasks = [];
-  for (const base of STREMIO_FENIX_ENDPOINTS) {
-    for (const qId of queryCandidates) {
-      tasks.push(fetchCandidateFromBase(base, qId));
-    }
-  }
+  const isRateLimitEntry = (s) => {
+    const label = `${s?.name || ""} ${s?.title || ""}`.toLowerCase();
+    return /muitas\s+requisi|rate\s*limit|too\s+many\s+requests/i.test(label);
+  };
 
-  const results = await Promise.allSettled(tasks);
   const seenUrls = new Set();
-  for (const r of results) {
-    if (r.status === "fulfilled" && r.value) {
-      const val = r.value;
+  let rateLimited = false;
+  // Query sequentially (IMDb first, tmdb: only if empty) to avoid FenixFlix's per-IP rate limit
+  for (const qId of queryCandidates) {
+    for (const base of STREMIO_FENIX_ENDPOINTS) {
+      const val = await fetchCandidateFromBase(base, qId);
+      if (!val) continue;
       if (!debug.endpoint && val.endpoint) {
         debug.endpoint = val.endpoint;
         debug.status = val.status;
       }
+      if (val.status === 429) {
+        rateLimited = true;
+        break;
+      }
       if (val.title && !dataTitle) dataTitle = val.title;
       for (const s of (val.streams || [])) {
-        if (s && s.url && !seenUrls.has(s.url)) {
+        if (isRateLimitEntry(s)) {
+          rateLimited = true;
+          continue;
+        }
+        if (s && typeof s.url === "string" && /^https?:\/\//i.test(s.url) && !seenUrls.has(s.url)) {
           seenUrls.add(s.url);
           rawStreams.push(s);
         }
       }
     }
+    if (rawStreams.length > 0 || rateLimited) break;
   }
+  if (rateLimited) debug.error = "rate_limited";
   debug.streams = rawStreams.length;
 
   try {
