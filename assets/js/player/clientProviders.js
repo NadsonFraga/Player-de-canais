@@ -6,8 +6,8 @@
  * Signs final proxy URLs through /api/resolve?action=sign for streams requiring custom Referer headers.
  */
 
-import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261208_1743';
-import { fetchTmdb } from '../core/tmdb.js?v=20261208_1743';
+import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261209_1726';
+import { fetchTmdb } from '../core/tmdb.js?v=20261209_1726';
 
 /* ============================================================
  * 0. STREAM SIGNING HELPER
@@ -166,62 +166,71 @@ export async function resolveFenixFlixClient(options = {}) {
 
   let data = null;
   let rawStreams = [];
+  let rateLimited = false;
+
+  const isRateLimitEntry = (s) => {
+    const label = `${s?.name || ''} ${s?.title || ''}`.toLowerCase();
+    return /muitas\s+requisi|rate\s*limit|too\s+many\s+requests/i.test(label);
+  };
 
   if (queryCandidates.length > 0) {
-    const controller = new AbortController();
-    // Unified parallel budget of 8 seconds
-    const timer = setTimeout(() => controller.abort(), 8000);
-
-    try {
-      const fetchCandidate = async (baseUrl, qId) => {
-        const endpoint = isSeries
-          ? `${baseUrl}/stream/series/${qId}:${season}:${episode}.json`
-          : `${baseUrl}/stream/movie/${qId}.json`;
-        try {
-          const res = await fetch(endpoint, {
-            headers: { 'Accept': 'application/json' },
-            signal: controller.signal
-          });
-          if (res.ok) {
-            const j = await res.json();
-            if (Array.isArray(j.streams) && j.streams.length > 0) {
-              return j;
-            }
+    const fetchCandidate = async (baseUrl, qId) => {
+      const endpoint = isSeries
+        ? `${baseUrl}/stream/series/${qId}:${season}:${episode}.json`
+        : `${baseUrl}/stream/movie/${qId}.json`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        const res = await fetch(endpoint, {
+          headers: { 'Accept': 'application/json' },
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (res.status === 429) return { rateLimited: true };
+        if (res.ok) {
+          const j = await res.json();
+          if (Array.isArray(j.streams) && j.streams.length > 0) {
+            return { data: j };
           }
-        } catch (_) {}
-        return null;
-      };
+        }
+      } catch (_) {
+        clearTimeout(timer);
+      }
+      return null;
+    };
 
-      const tasks = [];
+    const seenUrls = new Set();
+    // Query sequentially (IMDb first, tmdb: only if empty) to avoid triggering FenixFlix's per-IP rate limit
+    for (const q of queryCandidates) {
       for (const base of STREMIO_FENIX_ENDPOINTS) {
-        for (const q of queryCandidates) {
-          tasks.push(fetchCandidate(base, q));
+        const outcome = await fetchCandidate(base, q);
+        if (!outcome) continue;
+        if (outcome.rateLimited) {
+          rateLimited = true;
+          break;
         }
-      }
-
-      const results = await Promise.allSettled(tasks);
-      clearTimeout(timer);
-
-      const seenUrls = new Set();
-      for (const r of results) {
-        if (r.status === 'fulfilled' && r.value) {
-          const j = r.value;
-          if (!data) data = j;
-          for (const s of (j.streams || [])) {
-            if (s && s.url && !seenUrls.has(s.url)) {
-              seenUrls.add(s.url);
-              rawStreams.push(s);
-            }
+        const j = outcome.data;
+        if (!data) data = j;
+        for (const s of (j.streams || [])) {
+          if (isRateLimitEntry(s)) {
+            rateLimited = true;
+            continue;
+          }
+          if (s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url) && !seenUrls.has(s.url)) {
+            seenUrls.add(s.url);
+            rawStreams.push(s);
           }
         }
       }
-    } catch (e) {
-      clearTimeout(timer);
+      if (rawStreams.length > 0 || rateLimited) break;
     }
   }
 
   try {
     if (!rawStreams.length) {
+      if (rateLimited) {
+        return { success: false, error: 'FenixFlix atingiu o limite de requisições. Aguarde alguns segundos e tente novamente.', provider: 'fenixflix', reason: 'rate_limited' };
+      }
       return { success: false, error: 'FenixFlix sem fontes para este título', provider: 'fenixflix', reason: 'no_sources' };
     }
 
