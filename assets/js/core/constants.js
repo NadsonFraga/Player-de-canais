@@ -75,10 +75,8 @@ export const MOVIE_SERVERS = [
     { id: 'native_fenix',   name: 'Fenix Player (Dual Áudio)',      isNative: true, source: 'fenixflix' },
     { id: 'mgeb',           name: 'Servidor 1 (MGEB)', buildUrl: (id) => `https://mgeb.space/embed/${id}` },
     { id: 'superflix',      name: 'Servidor 2 (SuperFlix)', buildUrl: (id) => `https://superflixapi.boats/filme/${id}` },
-    { id: 'myembed',        name: 'Servidor 3 (MyEmbed)', buildUrl: (id) => `https://myembed.biz/filme/${id}` },
-    { id: 'vsembed',        name: 'Servidor 4 (VSEmbed, multiáudio)', buildUrl: (id) => `https://vsembed.ru/embed/movie/${id}?ds_lang=pob,pt,en` },
-    { id: 'embedplay',      name: 'Servidor 5 (EmbedPlay)', buildUrl: (id) => `https://www.embedplay.one/filme/${id}` },
-    { id: 'fembed',         name: 'Servidor 6 (FEmbed)', buildUrl: (id) => `https://fembed.lol/filme/e/${id}` }
+    { id: 'vsembed',        name: 'Servidor 3 (VSEmbed, multiáudio)', buildUrl: (id) => `https://vsembed.ru/embed/movie/${id}?ds_lang=pob,pt,en` },
+    { id: 'fembed',         name: 'Servidor 4 (FEmbed)', buildUrl: (id) => `https://fembed.lol/filme/e/${id}` }
 ];
 
 // Verified Series & Animes Servers
@@ -90,14 +88,6 @@ export const SERIES_SERVERS = {
     superflix: {
         name: "Superflix",
         buildUrl: (id, s, e) => `https://superflixapi.boats/serie/${id}/${s}/${e}`
-    },
-    myembed: {
-        name: "MyEmbed",
-        buildUrl: (id, s, e) => `https://myembed.biz/embed/tv/${id}/${s}/${e}`
-    },
-    warezcdn: {
-        name: "WarezCDN",
-        buildUrl: (id, s, e) => `https://embed.warezcdn.net/serie/${id}/${s}/${e}`
     },
     vsembed: {
         name: "VsEmbed",

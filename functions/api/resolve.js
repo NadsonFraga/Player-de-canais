@@ -299,49 +299,64 @@ async function resolveMgeb(type, id, season = 1, episode = 1) {
 /**
  * Resolves ZokoAnime stream for Subtitled Animes (1080p FHD HLS + Subtitles)
  */
-async function resolveZoko(malId, episode = 1) {
+async function resolveZoko(malId, episode = 1, debugOut = null) {
   const url = `https://zokoanime.video/stream/mal/${malId}/${episode}/sub`;
-  const res = await fetch(url, {
-    headers: {
-      "User-Agent": USER_AGENT,
-      "Referer": "https://tvzinhaonline.pages.dev/",
-    },
-  });
-
-  if (!res.ok) return null;
-  const html = await res.text();
-
-  const pMatch = html.match(/window\.__P\s*=\s*["']([^"']+)["']/);
-  if (!pMatch) return null;
-
   try {
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent": USER_AGENT,
+        "Referer": "https://tvzinhaonline.pages.dev/",
+      },
+    });
+
+    if (debugOut) {
+      debugOut.endpoint = url;
+      debugOut.status = res.status;
+    }
+    if (!res.ok) return null;
+    const html = await res.text();
+
+    const pMatch = html.match(/window\.__P\s*=\s*["']([^"']+)["']/);
+    if (!pMatch) {
+      if (debugOut) debugOut.error = "missing_payload";
+      return null;
+    }
+
     const jsonStr = xorDecrypt(pMatch[1]);
     const payload = JSON.parse(jsonStr);
     return payload;
   } catch (e) {
+    if (debugOut) {
+      debugOut.endpoint = url;
+      debugOut.error = e.message || String(e);
+    }
     return null;
   }
 }
 
 /**
- * Resolves dynamic live HLS stream for TV Channels through rdembed.online -> penterosa.lat
+ * Resolves dynamic live HLS stream for TV Channels via rdembed.online first,
+ * falling back to the ebtv.lat direct HTTPS+CORS cluster.
  */
 async function resolveLiveChannel(slug) {
   if (!slug) return null;
-  const userAgent = USER_AGENT;
-  const endpoints = [
+
+  const rdEndpoints = [
     `https://rdembed.online/${slug}`,
     `https://v1.rdembed.online/${slug}`,
     `https://w1.rdembed.online/${slug}`
   ];
 
-  for (const embedUrl of endpoints) {
+  for (const embedUrl of rdEndpoints) {
     try {
-      const controller1 = new AbortController();
-      const t1 = setTimeout(() => controller1.abort(), 4000);
+      const c1 = new AbortController();
+      const t1 = setTimeout(() => c1.abort(), 4000);
       const res1 = await fetch(embedUrl, {
-        headers: { "User-Agent": userAgent, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
-        signal: controller1.signal
+        headers: {
+          "User-Agent": USER_AGENT,
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        },
+        signal: c1.signal
       });
       clearTimeout(t1);
       if (!res1.ok) continue;
@@ -350,11 +365,11 @@ async function resolveLiveChannel(slug) {
       if (!m1) continue;
       const iframeSrc = m1[1].replaceAll("&amp;", "&");
 
-      const controller2 = new AbortController();
-      const t2 = setTimeout(() => controller2.abort(), 4000);
+      const c2 = new AbortController();
+      const t2 = setTimeout(() => c2.abort(), 4000);
       const res2 = await fetch(iframeSrc, {
-        headers: { "User-Agent": userAgent, "Referer": embedUrl },
-        signal: controller2.signal
+        headers: { "User-Agent": USER_AGENT, "Referer": embedUrl },
+        signal: c2.signal
       });
       clearTimeout(t2);
       if (!res2.ok) continue;
@@ -366,11 +381,11 @@ async function resolveLiveChannel(slug) {
       const mHost = playerUrl.match(/^(https:\/\/[^/]+)/);
       const playerBase = mHost ? mHost[1] : "https://penterosa.lat";
 
-      const controller3 = new AbortController();
-      const t3 = setTimeout(() => controller3.abort(), 4000);
+      const c3 = new AbortController();
+      const t3 = setTimeout(() => c3.abort(), 4000);
       const res3 = await fetch(playerUrl, {
-        headers: { "User-Agent": userAgent, "Referer": embedUrl },
-        signal: controller3.signal
+        headers: { "User-Agent": USER_AGENT, "Referer": embedUrl },
+        signal: c3.signal
       });
       clearTimeout(t3);
       if (!res3.ok) continue;
@@ -380,17 +395,17 @@ async function resolveLiveChannel(slug) {
       const refPath = mRef[1].replace(/\\\//g, "/");
       const refUrl = `${playerBase}${refPath}`;
 
-      const controller4 = new AbortController();
-      const t4 = setTimeout(() => controller4.abort(), 4000);
+      const c4 = new AbortController();
+      const t4 = setTimeout(() => c4.abort(), 4000);
       const res4 = await fetch(refUrl, {
         method: "POST",
         headers: {
-          "User-Agent": userAgent,
+          "User-Agent": USER_AGENT,
           "Referer": playerUrl,
           "Origin": playerBase,
           "Accept": "application/json"
         },
-        signal: controller4.signal
+        signal: c4.signal
       });
       clearTimeout(t4);
       if (!res4.ok) continue;
@@ -399,11 +414,52 @@ async function resolveLiveChannel(slug) {
         return {
           slug,
           stream_url: refData.src,
-          type: "m3u8"
+          type: "m3u8",
+          needsProxy: true,
+          referer: `${playerBase}/`,
+          origin: playerBase
+        };
+      }
+    } catch (e) {
+      // Try next rdembed endpoint
+    }
+  }
+
+  const ebtvEndpoints = [
+    `https://w1.ebtv.lat/${slug}`,
+    `https://w3.ebtv.lat/${slug}`,
+    `https://w5.ebtv.lat/${slug}`
+  ];
+
+  for (const embedUrl of ebtvEndpoints) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
+    try {
+      const res = await fetch(embedUrl, {
+        headers: {
+          "User-Agent": USER_AGENT,
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Referer": "https://canais.free.nf/"
+        },
+        signal: controller.signal
+      });
+      if (!res.ok) continue;
+      const html = await res.text();
+      const match = html.match(/const\s+src\s*=\s*"([^"]+)"/);
+      if (match && match[1] && match[1].startsWith("https://")) {
+        return {
+          slug,
+          stream_url: match[1].trim(),
+          type: "m3u8",
+          needsProxy: false,
+          referer: "",
+          origin: ""
         };
       }
     } catch (e) {
       // Try next endpoint
+    } finally {
+      clearTimeout(timer);
     }
   }
   return null;
@@ -1523,7 +1579,14 @@ export async function onRequestGet(context) {
     if (liveData && liveData.stream_url) {
       const proxyBase = `${urlObj.origin}/api/stream`;
       const streamKey = await streamSigningKey(context.env);
-      const proxiedUrl = await proxiedStreamUrl(proxyBase, streamKey, liveData.stream_url, "https://penterosa.lat/", { origin: "https://penterosa.lat" });
+      const proxiedUrl = await proxiedStreamUrl(
+        proxyBase,
+        streamKey,
+        liveData.stream_url,
+        liveData.referer || "",
+        { origin: liveData.origin || "" }
+      );
+      const directUrl = liveData.needsProxy ? null : liveData.stream_url;
       return new Response(JSON.stringify({
         success: true,
         category: "channel",
@@ -1531,8 +1594,9 @@ export async function onRequestGet(context) {
         primary_source: {
           label: "Servidor 1 (Ao Vivo)",
           type: "hls",
-          stream_url: proxiedUrl,
-          direct_url: null,
+          stream_url: liveData.needsProxy ? proxiedUrl : liveData.stream_url,
+          direct_url: directUrl,
+          proxied_url: proxiedUrl,
           quality: 1080,
           alive: true
         }
@@ -1600,8 +1664,10 @@ export async function onRequestGet(context) {
   const requestedSource = urlObj.searchParams.get("source") || (type === "anime" && lang === "sub" ? "anime_native" : "mgeb");
   const imdbId = urlObj.searchParams.get("imdb_id");
 
+  let providerDebug = null;
+
   // ROTA 1: Anime Legendado (ZokoAnime)
-  if (requestedSource === "anime_native" || (type === "anime" && lang === "sub" && requestedSource === "mgeb")) {
+  if (requestedSource === "anime_native") {
     let malIds = [];
     if (!malId && titleParam) {
       malIds = await timed("mal", getMalCandidates(titleParam, originalTitleParam, season, seasonNameParam, yearParam));
@@ -1615,17 +1681,21 @@ export async function onRequestGet(context) {
     // Entries tied for best are all tried before giving up (the first one may be missing on the stream host)
     let zokoData = null;
     let effectiveEpisode = episode;
+    const zokoDebug = {};
     for (const candidateId of malIds) {
       const candidateEpisode = await timed("span", pickEpisodeNumber(candidateId, {
         season, relative: episode, absolute: absoluteEpisodeParam, total: totalEpisodesParam,
       }));
-      const data = await timed("zoko", resolveZoko(candidateId, candidateEpisode));
+      const data = await timed("zoko", resolveZoko(candidateId, candidateEpisode, zokoDebug));
       if (data && data.src) {
         zokoData = data;
         malId = candidateId;
         effectiveEpisode = candidateEpisode;
         break;
       }
+    }
+    if (!zokoData && (zokoDebug.endpoint || malIds.length === 0)) {
+      providerDebug = malIds.length === 0 ? { error: "no_mal_candidates" } : zokoDebug;
     }
 
     if (zokoData && aniskipOnly) {
@@ -1669,8 +1739,6 @@ export async function onRequestGet(context) {
       };
     }
   }
-
-  let providerDebug = null;
 
   // ROTA 2: FenixFlix (PT-BR Dublado)
   if (!result && requestedSource === "fenixflix" && (id || imdbId)) {

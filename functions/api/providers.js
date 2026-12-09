@@ -18,8 +18,21 @@ function cleanEmojis(text) {
 
 function extractClusterName(title) {
   const clean = cleanEmojis(title);
-  const m = clean.match(/\b(Zeus|Badger|Hypex|Figgs|Hydra|Apollo|Ares|Thor|Odin|Zunder|Hollymovies)\b/i);
-  return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : "";
+  const m = clean.match(/\b(Zeus|Badger|Hypex|Figgs|Hydra|Apollo|Ares|Thor|Odin|Atlas|Crown|Claudinha|Black|Farah|Zunder|Hollymovies)\b/i);
+  if (m) return m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();
+  const lines = String(title || "").split("\n").map(l => cleanEmojis(l)).filter(Boolean);
+  const last = lines.length >= 3 ? lines[lines.length - 1] : "";
+  return last && last.length <= 24 ? last : "";
+}
+
+function fenixQualityRank(q) {
+  if (q === 1080) return 5;
+  if (q === 1440) return 4;
+  if (q === 720) return 3;
+  if (q === 2160) return 2.5;
+  if (q === 480) return 2;
+  if (q === 360) return 1;
+  return 0;
 }
 
 /* ============================================================
@@ -66,31 +79,41 @@ export async function resolveFenixFlix({ id, imdbId, type, season = 1, episode =
     }
   };
 
-  const tasks = [];
-  for (const base of STREMIO_FENIX_ENDPOINTS) {
-    for (const qId of queryCandidates) {
-      tasks.push(fetchCandidateFromBase(base, qId));
-    }
-  }
+  const isRateLimitEntry = (s) => {
+    const label = `${s?.name || ""} ${s?.title || ""}`.toLowerCase();
+    return /muitas\s+requisi|rate\s*limit|too\s+many\s+requests/i.test(label);
+  };
 
-  const results = await Promise.allSettled(tasks);
   const seenUrls = new Set();
-  for (const r of results) {
-    if (r.status === "fulfilled" && r.value) {
-      const val = r.value;
+  let rateLimited = false;
+  // Query sequentially (IMDb first, tmdb: only if empty) to avoid FenixFlix's per-IP rate limit
+  for (const qId of queryCandidates) {
+    for (const base of STREMIO_FENIX_ENDPOINTS) {
+      const val = await fetchCandidateFromBase(base, qId);
+      if (!val) continue;
       if (!debug.endpoint && val.endpoint) {
         debug.endpoint = val.endpoint;
         debug.status = val.status;
       }
+      if (val.status === 429) {
+        rateLimited = true;
+        break;
+      }
       if (val.title && !dataTitle) dataTitle = val.title;
       for (const s of (val.streams || [])) {
-        if (s && s.url && !seenUrls.has(s.url)) {
+        if (isRateLimitEntry(s)) {
+          rateLimited = true;
+          continue;
+        }
+        if (s && typeof s.url === "string" && /^https?:\/\//i.test(s.url) && !seenUrls.has(s.url)) {
           seenUrls.add(s.url);
           rawStreams.push(s);
         }
       }
     }
+    if (rawStreams.length > 0 || rateLimited) break;
   }
+  if (rateLimited) debug.error = "rate_limited";
   debug.streams = rawStreams.length;
 
   try {
@@ -104,13 +127,16 @@ export async function resolveFenixFlix({ id, imdbId, type, season = 1, episode =
       const rawTitle = s.title || "";
       const rawName = s.name || "";
       const text = `${rawName} ${rawTitle}`.toLowerCase();
-      let quality = 1080;
-      if (text.includes("4k") || text.includes("2160p")) quality = 2160;
-      else if (text.includes("1440p") || text.includes("2k")) quality = 1440;
-      else if (text.includes("1080p") || text.includes("fhd") || text.includes("full hd") || text.includes("fullhd")) quality = 1080;
-      else if (text.includes("720p") || text.includes("hd")) quality = 720;
-      else if (text.includes("480p") || text.includes("sd")) quality = 480;
-      else if (text.includes("360p")) quality = 360;
+      const isCam = /\b(cam|hdcam|ts|telesync|hdts|camrip|cinema\s+gravado)\b/i.test(text);
+      let quality = isCam ? 240 : 1080;
+      if (!isCam) {
+        if (text.includes("4k") || text.includes("2160p")) quality = 2160;
+        else if (text.includes("1440p") || text.includes("2k")) quality = 1440;
+        else if (text.includes("1080p") || text.includes("fhd") || text.includes("full hd") || text.includes("fullhd")) quality = 1080;
+        else if (text.includes("720p") || text.includes("hd")) quality = 720;
+        else if (text.includes("480p") || text.includes("sd")) quality = 480;
+        else if (text.includes("360p")) quality = 360;
+      }
 
       const isSubbed = text.includes("legendado") || text.includes("subbed");
       const isDubbed = text.includes("dublado") ||
@@ -143,12 +169,12 @@ export async function resolveFenixFlix({ id, imdbId, type, season = 1, episode =
       }
 
       const cluster = extractClusterName(rawTitle);
-      const dedupKey = `${quality}_${cluster}_${isDubbed ? 'dub' : 'sub'}`;
+      const dedupKey = `${quality}_${isCam ? 'cam' : 'std'}_${cluster}_${isDubbed ? 'dub' : 'sub'}`;
       if (seenClusters.has(dedupKey)) continue;
       seenClusters.add(dedupKey);
 
       const tag = isDubbed ? (text.includes("dual") ? "Dual Áudio" : "Dublado") : (isSubbed ? "Legendado" : "Original");
-      const labelParts = [`Fenix ${quality}p`];
+      const labelParts = [isCam ? "Fenix CAM" : `Fenix ${quality}p`];
       if (cluster) labelParts.push(`· ${cluster}`);
       labelParts.push(`[${tag}]`);
       const cleanLabel = labelParts.join(" ");
@@ -158,6 +184,7 @@ export async function resolveFenixFlix({ id, imdbId, type, season = 1, episode =
         cluster,
         file: s.url,
         quality,
+        isCam,
         providerTier,
         type: isHls ? "hls" : "mp4",
         isDubbed,
@@ -165,11 +192,23 @@ export async function resolveFenixFlix({ id, imdbId, type, season = 1, episode =
       });
     }
 
+    const hasCleanDub = parsed.some(p => p.isDubbed && !p.isCam);
+    const hasCleanSub = parsed.some(p => p.isSubbed && !p.isCam);
+    const filtered = parsed.filter(p => {
+      if (!p.isCam) return true;
+      if (p.isDubbed && hasCleanDub) return false;
+      if (p.isSubbed && hasCleanSub) return false;
+      return true;
+    });
+    parsed.length = 0;
+    parsed.push(...filtered);
+
     // Sort order:
     // 1. Audio preference: Dubbed first (if audio === "dubbed"), else Subbed first
-    // 2. Provider tier: official masters (4) > mirrors (3) > third-party (2) > bot (1)
-    // 3. Resolution: 2160p > 1080p > 720p > 480p
-    // 4. HLS preference within identical tier & resolution
+    // 2. Non-CAM strictly before CAM
+    // 3. Provider tier: official masters (4) > mirrors (3) > third-party (2) > bot (1)
+    // 4. Web-safe resolution order: 1080p > 1440p > 720p > 4K > 480p > CAM
+    // 5. HLS preference within identical tier & resolution
     parsed.sort((a, b) => {
       if (audio === "dubbed") {
         if (a.isDubbed && !b.isDubbed) return -1;
@@ -178,8 +217,10 @@ export async function resolveFenixFlix({ id, imdbId, type, season = 1, episode =
         if (a.isSubbed && !b.isSubbed) return -1;
         if (!a.isSubbed && b.isSubbed) return 1;
       }
+      if (a.isCam !== b.isCam) return a.isCam ? 1 : -1;
       if (b.providerTier !== a.providerTier) return b.providerTier - a.providerTier;
-      if (b.quality !== a.quality) return b.quality - a.quality;
+      const qDiff = fenixQualityRank(b.quality) - fenixQualityRank(a.quality);
+      if (qDiff !== 0) return qDiff;
       if (a.type === "hls" && b.type !== "hls") return -1;
       if (b.type === "hls" && a.type !== "hls") return 1;
       return 0;

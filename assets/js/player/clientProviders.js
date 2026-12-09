@@ -6,8 +6,8 @@
  * Signs final proxy URLs through /api/resolve?action=sign for streams requiring custom Referer headers.
  */
 
-import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261127_1525';
-import { fetchTmdb } from '../core/tmdb.js?v=20261127_1525';
+import { STREAM_ENGINE_API_BASE } from '../core/constants.js?v=20261209_1726';
+import { fetchTmdb } from '../core/tmdb.js?v=20261209_1726';
 
 /* ============================================================
  * 0. STREAM SIGNING HELPER
@@ -114,8 +114,22 @@ function cleanEmojis(text) {
 
 function extractClusterName(title) {
   const clean = cleanEmojis(title);
-  const m = clean.match(/\b(Zeus|Badger|Hypex|Figgs|Hydra|Apollo|Ares|Thor|Odin|Zunder|Hollymovies)\b/i);
-  return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : '';
+  const m = clean.match(/\b(Zeus|Badger|Hypex|Figgs|Hydra|Apollo|Ares|Thor|Odin|Atlas|Crown|Claudinha|Black|Farah|Zunder|Hollymovies)\b/i);
+  if (m) return m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();
+  const lines = String(title || '').split('\n').map(l => cleanEmojis(l)).filter(Boolean);
+  const last = lines.length >= 3 ? lines[lines.length - 1] : '';
+  return last && last.length <= 24 ? last : '';
+}
+
+function fenixQualityRank(q) {
+  // Prioritize 1080p/720p web-compatible AAC streams ahead of 4K (often HEVC/MKV/E-AC-3 that fail in browsers)
+  if (q === 1080) return 5;
+  if (q === 1440) return 4;
+  if (q === 720) return 3;
+  if (q === 2160) return 2.5;
+  if (q === 480) return 2;
+  if (q === 360) return 1;
+  return 0;
 }
 
 /* ============================================================
@@ -152,62 +166,71 @@ export async function resolveFenixFlixClient(options = {}) {
 
   let data = null;
   let rawStreams = [];
+  let rateLimited = false;
+
+  const isRateLimitEntry = (s) => {
+    const label = `${s?.name || ''} ${s?.title || ''}`.toLowerCase();
+    return /muitas\s+requisi|rate\s*limit|too\s+many\s+requests/i.test(label);
+  };
 
   if (queryCandidates.length > 0) {
-    const controller = new AbortController();
-    // Unified parallel budget of 8 seconds
-    const timer = setTimeout(() => controller.abort(), 8000);
-
-    try {
-      const fetchCandidate = async (baseUrl, qId) => {
-        const endpoint = isSeries
-          ? `${baseUrl}/stream/series/${qId}:${season}:${episode}.json`
-          : `${baseUrl}/stream/movie/${qId}.json`;
-        try {
-          const res = await fetch(endpoint, {
-            headers: { 'Accept': 'application/json' },
-            signal: controller.signal
-          });
-          if (res.ok) {
-            const j = await res.json();
-            if (Array.isArray(j.streams) && j.streams.length > 0) {
-              return j;
-            }
+    const fetchCandidate = async (baseUrl, qId) => {
+      const endpoint = isSeries
+        ? `${baseUrl}/stream/series/${qId}:${season}:${episode}.json`
+        : `${baseUrl}/stream/movie/${qId}.json`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        const res = await fetch(endpoint, {
+          headers: { 'Accept': 'application/json' },
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (res.status === 429) return { rateLimited: true };
+        if (res.ok) {
+          const j = await res.json();
+          if (Array.isArray(j.streams) && j.streams.length > 0) {
+            return { data: j };
           }
-        } catch (_) {}
-        return null;
-      };
+        }
+      } catch (_) {
+        clearTimeout(timer);
+      }
+      return null;
+    };
 
-      const tasks = [];
+    const seenUrls = new Set();
+    // Query sequentially (IMDb first, tmdb: only if empty) to avoid triggering FenixFlix's per-IP rate limit
+    for (const q of queryCandidates) {
       for (const base of STREMIO_FENIX_ENDPOINTS) {
-        for (const q of queryCandidates) {
-          tasks.push(fetchCandidate(base, q));
+        const outcome = await fetchCandidate(base, q);
+        if (!outcome) continue;
+        if (outcome.rateLimited) {
+          rateLimited = true;
+          break;
         }
-      }
-
-      const results = await Promise.allSettled(tasks);
-      clearTimeout(timer);
-
-      const seenUrls = new Set();
-      for (const r of results) {
-        if (r.status === 'fulfilled' && r.value) {
-          const j = r.value;
-          if (!data) data = j;
-          for (const s of (j.streams || [])) {
-            if (s && s.url && !seenUrls.has(s.url)) {
-              seenUrls.add(s.url);
-              rawStreams.push(s);
-            }
+        const j = outcome.data;
+        if (!data) data = j;
+        for (const s of (j.streams || [])) {
+          if (isRateLimitEntry(s)) {
+            rateLimited = true;
+            continue;
+          }
+          if (s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url) && !seenUrls.has(s.url)) {
+            seenUrls.add(s.url);
+            rawStreams.push(s);
           }
         }
       }
-    } catch (e) {
-      clearTimeout(timer);
+      if (rawStreams.length > 0 || rateLimited) break;
     }
   }
 
   try {
     if (!rawStreams.length) {
+      if (rateLimited) {
+        return { success: false, error: 'FenixFlix atingiu o limite de requisições. Aguarde alguns segundos e tente novamente.', provider: 'fenixflix', reason: 'rate_limited' };
+      }
       return { success: false, error: 'FenixFlix sem fontes para este título', provider: 'fenixflix', reason: 'no_sources' };
     }
 
@@ -219,13 +242,16 @@ export async function resolveFenixFlixClient(options = {}) {
       const rawTitle = s.title || '';
       const rawName = s.name || '';
       const text = `${rawName} ${rawTitle}`.toLowerCase();
-      let quality = 1080;
-      if (text.includes('4k') || text.includes('2160p')) quality = 2160;
-      else if (text.includes('1440p') || text.includes('2k')) quality = 1440;
-      else if (text.includes('1080p') || text.includes('fhd') || text.includes('full hd') || text.includes('fullhd')) quality = 1080;
-      else if (text.includes('720p') || text.includes('hd')) quality = 720;
-      else if (text.includes('480p') || text.includes('sd')) quality = 480;
-      else if (text.includes('360p')) quality = 360;
+      const isCam = /\b(cam|hdcam|ts|telesync|hdts|camrip|cinema\s+gravado)\b/i.test(text);
+      let quality = isCam ? 240 : 1080;
+      if (!isCam) {
+        if (text.includes('4k') || text.includes('2160p')) quality = 2160;
+        else if (text.includes('1440p') || text.includes('2k')) quality = 1440;
+        else if (text.includes('1080p') || text.includes('fhd') || text.includes('full hd') || text.includes('fullhd')) quality = 1080;
+        else if (text.includes('720p') || text.includes('hd')) quality = 720;
+        else if (text.includes('480p') || text.includes('sd')) quality = 480;
+        else if (text.includes('360p')) quality = 360;
+      }
 
       const isSubbed = text.includes('legendado') || text.includes('subbed');
       const isDubbed = text.includes('dublado') ||
@@ -258,12 +284,12 @@ export async function resolveFenixFlixClient(options = {}) {
       }
 
       const cluster = extractClusterName(rawTitle);
-      const dedupKey = `${quality}_${cluster}_${isDubbed ? 'dub' : 'sub'}`;
+      const dedupKey = `${quality}_${isCam ? 'cam' : 'std'}_${cluster}_${isDubbed ? 'dub' : 'sub'}`;
       if (seenClusters.has(dedupKey)) continue;
       seenClusters.add(dedupKey);
 
       const tag = isDubbed ? (text.includes('dual') ? 'Dual Áudio' : 'Dublado') : (isSubbed ? 'Legendado' : 'Original');
-      const labelParts = [`Fenix ${quality}p`];
+      const labelParts = [isCam ? 'Fenix CAM' : `Fenix ${quality}p`];
       if (cluster) labelParts.push(`· ${cluster}`);
       labelParts.push(`[${tag}]`);
       const cleanLabel = labelParts.join(' ');
@@ -273,6 +299,7 @@ export async function resolveFenixFlixClient(options = {}) {
         cluster,
         file: s.url,
         quality,
+        isCam,
         providerTier,
         type: isHls ? 'hls' : 'mp4',
         isDubbed,
@@ -280,11 +307,25 @@ export async function resolveFenixFlixClient(options = {}) {
       });
     }
 
+    // Drop CAM/telesync copies when clean HD/FHD sources exist for the same audio track
+    const hasCleanDub = parsed.some(p => p.isDubbed && !p.isCam);
+    const hasCleanSub = parsed.some(p => p.isSubbed && !p.isCam);
+    const filtered = parsed.filter(p => {
+      if (!p.isCam) return true;
+      if (p.isDubbed && hasCleanDub) return false;
+      if (p.isSubbed && hasCleanSub) return false;
+      return true;
+    });
+    parsed.length = 0;
+    parsed.push(...filtered);
+
     // Sort order:
     // 1. Audio preference: Dubbed first (if audio === 'dubbed'), else Subbed first
-    // 2. Official library master vs untrusted scraper (FenixHub > Zunder > Hollymovies)
-    // 3. Resolution (2160p > 1080p > 720p > 480p)
-    // 4. Prefer adaptive HLS within identical tier & resolution
+    // 2. Non-CAM strictly before CAM
+    // 3. Official library master vs untrusted scraper (FenixHub > Zunder > Hollymovies)
+    // 4. Web-safe resolution order (1080p > 1440p > 720p > 4K > 480p > CAM)
+    // 5. FenixHub /r/hf_* tokens ahead of non-hf tokens
+    // 6. Prefer adaptive HLS within identical tier & resolution
     parsed.sort((a, b) => {
       if (audio === 'dubbed') {
         if (a.isDubbed && !b.isDubbed) return -1;
@@ -293,8 +334,13 @@ export async function resolveFenixFlixClient(options = {}) {
         if (a.isSubbed && !b.isSubbed) return -1;
         if (!a.isSubbed && b.isSubbed) return 1;
       }
+      if (a.isCam !== b.isCam) return a.isCam ? 1 : -1;
       if (b.providerTier !== a.providerTier) return b.providerTier - a.providerTier;
-      if (b.quality !== a.quality) return b.quality - a.quality;
+      const qDiff = fenixQualityRank(b.quality) - fenixQualityRank(a.quality);
+      if (qDiff !== 0) return qDiff;
+      const aIsHf = /\/r\/hf_/i.test(a.file || '');
+      const bIsHf = /\/r\/hf_/i.test(b.file || '');
+      if (aIsHf !== bIsHf) return aIsHf ? -1 : 1;
       if (a.type === 'hls' && b.type !== 'hls') return -1;
       if (b.type === 'hls' && a.type !== 'hls') return 1;
       return 0;
@@ -304,42 +350,65 @@ export async function resolveFenixFlixClient(options = {}) {
       return { success: false, error: 'FenixFlix sem fontes correspondentes ao áudio selecionado', provider: 'fenixflix', reason: 'no_sources' };
     }
 
-    // Sign proxy URLs for streams needing referer
-    const itemsToSign = parsed.map(s => {
+    // FenixHub blocks Cloudflare /api/stream with HTTP 403, but /r/... over HTTPS returns 302 + ACAO:* directly in the browser.
+    // Other third-party scrapers (zunderflix, hollymovies, embedplayer2) still need /api/stream with custom Referer headers.
+    const itemsToSign = [];
+    const directMap = new Map();
+
+    parsed.forEach((s, idx) => {
       const rawFile = (s.file || '').trim();
-      // FenixHub and Fenixbot streams redirect to upstream CDNs with self-signed SSL certs (e.g. dbonline.tech-cdn.top).
-      // They MUST be proxied via /api/stream to guarantee valid HTTPS, HTTP 206 Range, and open CORS without browser ERR_CERT_AUTHORITY_INVALID.
+      const rawLower = rawFile.toLowerCase();
+      const isFenixHub = rawLower.includes('fenixhub.online') || rawLower.includes('fenixflix');
       const isDirectMp4 = (rawFile.includes('.mp4') || rawFile.includes('/stream/')) && (
         rawFile.includes('fontedecanais') ||
         rawFile.includes('57lgoe65efxo71.com') ||
         rawFile.includes('77zzhf54vdll71.com') ||
         rawFile.includes('/movies/') ||
         rawFile.includes('/series/')
-      ) && !rawFile.includes('fenixhub') && !rawFile.includes('fenixflix') && !rawFile.includes('fenixbot') && !rawFile.includes('tech-cdn');
-      const directCleanUrl = isDirectMp4 ? rawFile.replace(/^http:\/\//i, 'https://').replace(/:80\//, '/') : rawFile;
-      const { referer, origin } = getStreamHeaders(rawFile);
-      return {
-        url: directCleanUrl,
-        referer,
-        origin,
-        sourceItem: s,
-        isDirectMp4
-      };
+      ) && !isFenixHub && !rawFile.includes('fenixbot') && !rawFile.includes('tech-cdn');
+
+      if (isFenixHub || isDirectMp4) {
+        const httpsUrl = rawFile.replace(/^http:\/\//i, 'https://').replace(/:80\//, '/');
+        directMap.set(idx, { url: httpsUrl, referer: '', origin: '' });
+      } else {
+        const { referer, origin } = getStreamHeaders(rawFile);
+        itemsToSign.push({ idx, url: rawFile, referer, origin });
+      }
     });
 
-    const signedResults = await signStreamUrlsBatch(itemsToSign);
+    const signedBatch = itemsToSign.length ? await signStreamUrlsBatch(itemsToSign) : [];
+    const signedByIdx = new Map();
+    signedBatch.forEach((item, i) => {
+      const origIdx = itemsToSign[i]?.idx;
+      if (origIdx !== undefined) signedByIdx.set(origIdx, item);
+    });
 
-    const sources = signedResults.map((item, idx) => {
-      const s = parsed[idx] || item.sourceItem;
-      const finalStreamUrl = item.isDirectMp4 ? item.url : (item.signed_url || item.url);
-      const isDirectHls = !item.isDirectMp4 && s.type === 'hls' && /^https:\/\//i.test(s.file);
+    const sources = parsed.map((s, idx) => {
+      const directItem = directMap.get(idx);
+      if (directItem) {
+        return {
+          label: s.label,
+          type: s.type,
+          stream_url: directItem.url,
+          direct_url: directItem.url,
+          raw_url: s.file,
+          headers: {},
+          quality: s.quality || 1080,
+          isDubbed: Boolean(s.isDubbed),
+          isSubbed: Boolean(s.isSubbed),
+          audio: s.isDubbed ? 'dubbed' : (s.isSubbed ? 'subtitled' : 'original')
+        };
+      }
+      const signed = signedByIdx.get(idx) || {};
+      const finalStreamUrl = signed.signed_url || s.file;
+      const isDirectHls = s.type === 'hls' && /^https:\/\//i.test(s.file);
       return {
         label: s.label,
         type: s.type,
         stream_url: finalStreamUrl,
         direct_url: isDirectHls ? s.file : null,
         raw_url: s.file,
-        headers: { 'Referer': item.referer, 'Origin': item.origin },
+        headers: { 'Referer': signed.referer || '', 'Origin': signed.origin || '' },
         quality: s.quality || 1080,
         isDubbed: Boolean(s.isDubbed),
         isSubbed: Boolean(s.isSubbed),
@@ -376,18 +445,41 @@ export async function resolveFenixFlixClient(options = {}) {
  * tokens to the user's residential IP instead of Cloudflare Datacenter IPs.
  * ============================================================ */
 
+function mgebEpisodeMatches(resolvedTitle, season, episode) {
+  const m = /\bT(\d+)E(\d+)\b/i.exec(resolvedTitle || '');
+  if (!m) return true;
+  return Number(m[1]) === Number(season) && Number(m[2]) === Number(episode);
+}
+
+function mgebSourceKey(file) {
+  return String(file || '').trim().replace(/^https?:\/\//i, '').replace(/:80\//, '/').split('?')[0];
+}
+
 export async function resolveMgebClient(options = {}) {
-  const { id, imdb_id = null, type = 'movie', season = 1, episode = 1, title = '' } = options;
-  if (!id && !imdb_id) return null;
+  const { id, type = 'movie', season = 1, episode = 1, title = '' } = options;
+  let imdbId = options.imdbId || options.imdb_id || null;
+  if (!id && !imdbId) return null;
   const isSeries = type === 'series' || type === 'serie' || type === 'tv' || type === 'anime';
 
+  // Fetch IMDb ID from TMDB if not provided so we can merge IMDb + TMDB sources (MGEB serves different hosts per ID)
+  if (!imdbId && id && /^\d+$/.test(String(id))) {
+    try {
+      const tmdbPath = isSeries ? `tv/${id}/external_ids` : `movie/${id}`;
+      const tmdbData = await fetchTmdb(tmdbPath);
+      if (tmdbData && tmdbData.imdb_id && String(tmdbData.imdb_id).startsWith('tt')) {
+        imdbId = String(tmdbData.imdb_id);
+      }
+    } catch {}
+  }
+
   const targetIds = [];
-  if (id) targetIds.push(id);
-  if (imdb_id && imdb_id !== id) targetIds.push(imdb_id);
+  if (imdbId) targetIds.push(imdbId);
+  if (id && String(id) !== String(imdbId)) targetIds.push(String(id));
 
   const hosts = ['https://mgeb.lat', 'https://mgeb.space'];
+  const isTvCollision = (t) => type === 'movie' && /[-–]\s*T\d+E\d+|S\d+E\d+|Epis[oó]dio|\bPiloto\b/i.test(t || '');
 
-  for (const mediaId of targetIds) {
+  const fetchOne = async (mediaId) => {
     const path = isSeries
       ? `embed/serie/${mediaId}/${season}/${episode}`
       : `embed/${mediaId}`;
@@ -411,57 +503,104 @@ export async function resolveMgebClient(options = {}) {
         if (!Array.isArray(rawSources) || rawSources.length === 0) continue;
 
         const titleMatch = html.match(/var\s+title\s*=\s*"(.*?)";/);
-        const resolvedTitle = titleMatch ? titleMatch[1].replace(/\\\//g, '/') : (title || (isSeries ? `Série T${season}E${episode}` : 'Filme'));
+        const resolvedTitle = titleMatch ? titleMatch[1].replace(/\\\//g, '/') : '';
+        if (isTvCollision(resolvedTitle)) continue;
+        if (isSeries && !mgebEpisodeMatches(resolvedTitle, season, episode)) continue;
 
         const validSources = rawSources.filter(s => {
           const f = (s.file || '').toLowerCase();
           return f && !f.includes('streamtape') && !f.includes('tapecontent');
         });
-
         if (!validSources.length) continue;
 
-        const sources = validSources.map((s, idx) => {
-          const rawFile = (s.file || '').trim();
-          const label = s.label || `Opção ${idx + 1}`;
-          const isHls = rawFile.includes('.m3u8') || rawFile.includes('/hls') || (s.type === 'hls');
-          let quality = 1080;
-          if (label.includes('4K') || label.includes('2160')) quality = 2160;
-          else if (label.includes('1080')) quality = 1080;
-          else if (label.includes('720')) quality = 720;
-          else if (label.includes('480') || rawFile.includes('480p') || rawFile.includes('-sd.')) quality = 480;
-          else if (rawFile.includes('cache/hls')) quality = 480;
-
-          return {
-            label,
-            type: isHls ? 'hls' : 'mp4',
-            stream_url: rawFile,
-            direct_url: rawFile,
-            raw_url: rawFile,
-            quality,
-            alive: true
-          };
-        });
-
-        // Highest quality first: 1080p/720p before 480p
-        sources.sort((a, b) => (b.quality - a.quality));
-
-        return {
-          success: true,
-          provider: 'mgeb',
-          title: resolvedTitle,
-          category: type,
-          primary_source: sources[0],
-          fallback_sources: sources.slice(1),
-          subtitles: [],
-          aniskip: { mal_id: null, episode, ready: false }
-        };
+        return { title: resolvedTitle, host, sources: validSources };
       } catch (e) {
         console.warn(`[ClientProviders] MgebClient falhou no host ${host}:`, e);
       }
     }
+    return null;
+  };
+
+  const results = (await Promise.all(targetIds.map(fetchOne))).filter(Boolean);
+  if (!results.length) return null;
+
+  const resolvedTitle = results[0].title || title || (isSeries ? `Série T${season}E${episode}` : 'Filme');
+  const seenKeys = new Set();
+  const merged = [];
+  for (const r of results) {
+    for (const s of r.sources) {
+      const key = mgebSourceKey(s.file);
+      if (!seenKeys.has(key)) {
+        seenKeys.add(key);
+        merged.push({ ...s, _host: r.host });
+      }
+    }
   }
 
-  return null;
+  const parsed = merged.map((s, idx) => {
+    const rawFile = (s.file || '').trim();
+    const label = s.label || `Opção ${idx + 1}`;
+    const isHls = rawFile.includes('.m3u8') || rawFile.includes('/hls') || rawFile.includes('master.txt') || (s.type === 'hls');
+    let quality = 1080;
+    if (label.includes('4K') || label.includes('2160')) quality = 2160;
+    else if (label.includes('1080')) quality = 1080;
+    else if (label.includes('720')) quality = 720;
+    else if (label.includes('480') || rawFile.includes('480p') || rawFile.includes('-sd.')) quality = 480;
+    else if (rawFile.includes('cache/hls')) quality = 480;
+
+    // FirePlayer /includes/hls.php proxies often return corrupt HTML-wrapped manifests
+    const isHlsPhp = /\/includes\/hls\.php/i.test(rawFile);
+
+    return {
+      label,
+      type: isHls ? 'hls' : 'mp4',
+      rawFile,
+      host: s._host,
+      quality,
+      isHlsPhp
+    };
+  });
+
+  // Highest quality first, demoting fragile /includes/hls.php wrappers at equal quality
+  parsed.sort((a, b) => {
+    if (b.quality !== a.quality) return b.quality - a.quality;
+    if (a.isHlsPhp !== b.isHlsPhp) return a.isHlsPhp ? 1 : -1;
+    return 0;
+  });
+
+  // Sign /api/stream proxy URLs so CORS-restricted CDNs (e.g. g38wwnp87213s.sbs) seamlessly fall back to the proxy
+  const signItems = parsed.map(s => ({
+    url: s.rawFile,
+    referer: `${s.host}/`,
+    origin: s.host
+  }));
+  const signed = await signStreamUrlsBatch(signItems);
+
+  const sources = parsed.map((s, idx) => {
+    const proxiedUrl = signed[idx]?.signed_url || s.rawFile;
+    const directUrl = /^https:\/\//i.test(s.rawFile) ? s.rawFile : null;
+    return {
+      label: s.label,
+      type: s.type,
+      stream_url: proxiedUrl,
+      direct_url: directUrl,
+      raw_url: s.rawFile,
+      headers: { 'Referer': `${s.host}/`, 'Origin': s.host },
+      quality: s.quality,
+      alive: true
+    };
+  });
+
+  return {
+    success: true,
+    provider: 'mgeb',
+    title: resolvedTitle,
+    category: type,
+    primary_source: sources[0],
+    fallback_sources: sources.slice(1),
+    subtitles: [],
+    aniskip: { mal_id: null, episode, ready: false }
+  };
 }
 
 /* ============================================================

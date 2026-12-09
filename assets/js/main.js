@@ -3,29 +3,29 @@
  * Coordinates core state, modular engines, navigation, and exposes TvzinhaActions
  */
 
-import { store } from './core/state.js?v=20261127_1525';
-import { showToast } from './core/toast.js?v=20261127_1525';
-import { TMDB_CACHE_KEY, TMDB_SERIES_CACHE_KEY, TMDB_ANIMES_CACHE_KEY } from './core/constants.js?v=20261127_1525';
-import { initChannelsCatalog, selectChannelByName, renderChannelGridCards, renderHomeView } from './modules/channels.js?v=20261127_1525';
-import { renderMatchesSection, openTeamSelectModal, closeTeamSelectModal } from './modules/sports.js?v=20261127_1525';
-import { runWhenHomeIdle } from './core/activity.js?v=20261127_1525';
-import { initMoviesView, resetMoviesViewState } from './modules/movies.js?v=20261127_1525';
-import { initSeriesView, initAnimesView, playSeriesEpisode, stopSeriesPlayer, renderHomeContinueWatching, resetSeriesViewState, resetAnimesViewState } from './modules/series.js?v=20261127_1525';
-import { setupSpaNavigation, switchAppView, closeMobileMenu, registerViewHook } from './navigation/router.js?v=20261127_1525';
-import { setupTvRemoteNavigation } from './navigation/remote.js?v=20261127_1525';
-import { initHistoryManager, pushNavLayer, popNavLayer, handleBackButton } from './navigation/historyManager.js?v=20261127_1525';
-import { initHomeView, refreshHomeContent } from './modules/home.js?v=20261127_1525';
-import { preloadPlayerLibs } from './player/engine.js?v=20261127_1525';
-import { setupSiteFooter } from './modules/footer.js?v=20261127_1525';
-import { setupTitlePage, openTitle, titleBack, closeTitlePage, readTitleFromAddress } from './modules/titlePage.js?v=20261127_1525';
-import { setupHeader, openSearch } from './modules/header.js?v=20261127_1525';
-import { setupCollection, renderCollection, openCollection } from './modules/collection.js?v=20261127_1525';
-import { setupAccountPage, openAccountPage } from './modules/accountPage.js?v=20261127_1525';
-import { refreshAccount } from './core/account.js?v=20261127_1525';
-import { setupProfilePage, checkProfileOnStart, openProfilePicker } from './modules/profilePage.js?v=20261127_1525';
-import { setupSync, syncNow } from './core/sync.js?v=20261127_1525';
-import { setupSettingsPage, openSettingsPage } from './modules/settingsPage.js?v=20261127_1525';
-import { installImageFallbacks } from './core/imageFallback.js?v=20261127_1525';
+import { store } from './core/state.js?v=20261209_1726';
+import { showToast } from './core/toast.js?v=20261209_1726';
+import { TMDB_CACHE_KEY, TMDB_SERIES_CACHE_KEY, TMDB_ANIMES_CACHE_KEY } from './core/constants.js?v=20261209_1726';
+import { initChannelsCatalog, selectChannelByName, renderChannelGridCards, renderHomeView } from './modules/channels.js?v=20261209_1726';
+import { renderMatchesSection, openTeamSelectModal, closeTeamSelectModal } from './modules/sports.js?v=20261209_1726';
+import { runWhenHomeIdle } from './core/activity.js?v=20261209_1726';
+import { initMoviesView, resetMoviesViewState } from './modules/movies.js?v=20261209_1726';
+import { initSeriesView, initAnimesView, playSeriesEpisode, stopSeriesPlayer, renderHomeContinueWatching, resetSeriesViewState, resetAnimesViewState } from './modules/series.js?v=20261209_1726';
+import { setupSpaNavigation, switchAppView, closeMobileMenu, registerViewHook } from './navigation/router.js?v=20261209_1726';
+import { setupTvRemoteNavigation } from './navigation/remote.js?v=20261209_1726';
+import { initHistoryManager, pushNavLayer, popNavLayer, handleBackButton } from './navigation/historyManager.js?v=20261209_1726';
+import { initHomeView, refreshHomeContent } from './modules/home.js?v=20261209_1726';
+import { preloadPlayerLibs } from './player/engine.js?v=20261209_1726';
+import { setupSiteFooter } from './modules/footer.js?v=20261209_1726';
+import { setupTitlePage, openTitle, titleBack, closeTitlePage, readTitleFromAddress } from './modules/titlePage.js?v=20261209_1726';
+import { setupHeader, openSearch } from './modules/header.js?v=20261209_1726';
+import { setupCollection, renderCollection, openCollection } from './modules/collection.js?v=20261209_1726';
+import { setupAccountPage, openAccountPage } from './modules/accountPage.js?v=20261209_1726';
+import { refreshAccount } from './core/account.js?v=20261209_1726';
+import { setupProfilePage, checkProfileOnStart, openProfilePicker } from './modules/profilePage.js?v=20261209_1726';
+import { setupSync, syncNow } from './core/sync.js?v=20261209_1726';
+import { setupSettingsPage, openSettingsPage } from './modules/settingsPage.js?v=20261209_1726';
+import { installImageFallbacks } from './core/imageFallback.js?v=20261209_1726';
 
 // Setup Adblock & DNS Disclaimer Modal
 const ADBLOCK_STORAGE_KEY = 'tvzinha_adblock_ack_timestamp';
@@ -182,35 +182,38 @@ async function bootstrapApp() {
     setupSpaNavigation();
     setupTvRemoteNavigation();
 
-    // Load TV channels catalog
-    await initChannelsCatalog();
+    // Initialize UI controllers and run the profile gate before any network await so Home never flashes first
+    try {
+        setupSiteFooter();
+        setupTitlePage();
+        setupHeader();
+        setupCollection();
+        setupAccountPage();
+        setupProfilePage();
+        setupSettingsPage({ openAdblock: openAdblockModal });
+        initHomeView();
+        renderHomeContinueWatching();
+        switchAppView('home');
+        if (linkedTitle) openTitle(linkedTitle.kind, { id: linkedTitle.id });
+        // Signed in with no profile picked yet, or back after 3 hours: "Quem está assistindo?" over the start
+        checkProfileOnStart();
+    } finally {
+        document.documentElement.classList.remove('profile-gate-pending');
+    }
 
-    // Render matches and continue watching
-    renderMatchesSection();
-    renderHomeContinueWatching();
-
-    // Initialize modern Home Hub & Streaming Showcase
-    initHomeView();
-    setupSiteFooter();
-    setupTitlePage();
-    setupHeader();
-    setupCollection();
-    setupAccountPage();
-    setupProfilePage();
-    setupSettingsPage({ openAdblock: openAdblockModal });
     // Only when this browser's copy says someone is signed in: guests never call the server
     refreshAccount();
     // Signed in with a profile: what changed on the other devices comes in, and changes here go up
     setupSync();
 
+    // Load TV channels catalog
+    await initChannelsCatalog();
+
+    // Render matches once channels catalog is ready
+    renderMatchesSection();
+
     // Check adblock onboarding notice
     checkAdblockNoticeStatus();
-
-    // Start on Home view by default (aligned with original behavior)
-    switchAppView('home');
-    if (linkedTitle) openTitle(linkedTitle.kind, { id: linkedTitle.id });
-    // Signed in with no profile picked yet, or back after 3 hours: "Quem está assistindo?" over the start
-    checkProfileOnStart();
 
     // Preload TMDB catalogs for instantaneous navigation, but only when the browser is idle on the home screen:
     // opening a channel or a title first must not compete with its stream for bandwidth.
