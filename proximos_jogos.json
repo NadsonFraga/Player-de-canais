@@ -1,0 +1,2347 @@
+{
+  "updatedAt": "2026-12-12T09:21:57.226499",
+  "teams": {
+    "athletico-pr": {
+      "name": "Athletico-PR",
+      "escudo": "https://s.sde.globo.com/media/organizations/2026/01/07/Athletico-PR.svg",
+      "matches": [
+        {
+          "id": 359157,
+          "data": "2027-01-06",
+          "hora": "20:00",
+          "campeonato": "Campeonato Paranaense",
+          "local": "Arena da Baixada",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Athletico-PR",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/07/Athletico-PR.svg"
+          },
+          "visitante": {
+            "nome": "Azuriz",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/24/Azuriz.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359163,
+          "data": "2027-01-09",
+          "hora": "16:00",
+          "campeonato": "Campeonato Paranaense",
+          "local": "Arena da Baixada",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Athletico-PR",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/07/Athletico-PR.svg"
+          },
+          "visitante": {
+            "nome": "Paranavaí",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/05/20/Atletico_Clube_Paranavai.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359168,
+          "data": "2027-01-13",
+          "hora": "20:00",
+          "campeonato": "Campeonato Paranaense",
+          "local": "Estádio do ABC",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Foz do Iguaçu",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/03/26/nova-iguacu-svg-68913.svg"
+          },
+          "visitante": {
+            "nome": "Athletico-PR",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/07/Athletico-PR.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359173,
+          "data": "2027-01-16",
+          "hora": "16:00",
+          "campeonato": "Campeonato Paranaense",
+          "local": "Arena da Baixada",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Athletico-PR",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/07/Athletico-PR.svg"
+          },
+          "visitante": {
+            "nome": "Coritiba",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/coritiba.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359177,
+          "data": "2027-01-20",
+          "hora": "20:00",
+          "campeonato": "Campeonato Paranaense",
+          "local": "Arnaldo Busatto",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "FC Cascavel",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/12/03/fc-cascavel-svg.svg"
+          },
+          "visitante": {
+            "nome": "Athletico-PR",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/07/Athletico-PR.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359183,
+          "data": "2027-01-23",
+          "hora": "16:00",
+          "campeonato": "Campeonato Paranaense",
+          "local": "Germano Krüger",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Operário-PR",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/12/27/Operário-PR.svg"
+          },
+          "visitante": {
+            "nome": "Athletico-PR",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/07/Athletico-PR.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "atletico-mg": {
+      "name": "Atlético-MG",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/03/10/atletico-mg.svg",
+      "matches": [
+        {
+          "id": 359810,
+          "data": "2027-01-06",
+          "hora": "20:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Arena MRV",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Atlético-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/10/atletico-mg.svg"
+          },
+          "visitante": {
+            "nome": "Minas do Sul",
+            "escudo": "https://s.sde.globo.com/media/teams/2026/12/10/minas-do-sul-83015_UCnV7ss.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359223,
+          "data": "2027-01-09",
+          "hora": "18:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Parque do Sabiá",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Uberlândia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/11/06/uberlandia-2026-svg-82729.svg"
+          },
+          "visitante": {
+            "nome": "Atlético-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/10/atletico-mg.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359230,
+          "data": "2027-01-13",
+          "hora": "20:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Arena MRV",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Atlético-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/10/atletico-mg.svg"
+          },
+          "visitante": {
+            "nome": "URT",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/URT.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359237,
+          "data": "2027-01-17",
+          "hora": "17:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Mineirão",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Cruzeiro",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/02/13/cruzeiro_2021.svg"
+          },
+          "visitante": {
+            "nome": "Atlético-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/10/atletico-mg.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359242,
+          "data": "2027-01-20",
+          "hora": "20:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Arena MRV",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Atlético-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/10/atletico-mg.svg"
+          },
+          "visitante": {
+            "nome": "América-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/05/07/America-MG-branco.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359246,
+          "data": "2027-01-23",
+          "hora": "16:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Arena do Jacaré",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Democrata SL",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/05/21/democrata-sl-svg-81233.svg"
+          },
+          "visitante": {
+            "nome": "Atlético-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/10/atletico-mg.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "bahia": {
+      "name": "Bahia",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg",
+      "matches": [
+        {
+          "id": 358724,
+          "data": "2027-01-10",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bahia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg"
+          },
+          "visitante": {
+            "nome": "SSA",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/11/13/ssa-svg.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358729,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Jacuipense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Jacuipense.svg"
+          },
+          "visitante": {
+            "nome": "Bahia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358735,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Jequié",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Jequié.svg"
+          },
+          "visitante": {
+            "nome": "Bahia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358738,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bahia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg"
+          },
+          "visitante": {
+            "nome": "Juazeirense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/11/27/sociedade-desportiva-juazeirense-svg-79065.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358744,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bahia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg"
+          },
+          "visitante": {
+            "nome": "Vitória",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358749,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Porto-BA",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/02/11/Porto-BA.svg"
+          },
+          "visitante": {
+            "nome": "Bahia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358754,
+          "data": "2027-02-07",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bahia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg"
+          },
+          "visitante": {
+            "nome": "Galícia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2023/08/28/galicia.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "botafogo": {
+      "name": "Botafogo",
+      "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg",
+      "matches": [
+        {
+          "id": 359072,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Nilton Santos (Engenhão)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Botafogo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg"
+          },
+          "visitante": {
+            "nome": "Sampaio Corrêa-RJ",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/17/sampaio_correia_rj.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359077,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Nilton Santos (Engenhão)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Botafogo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg"
+          },
+          "visitante": {
+            "nome": "Bangu",
+            "escudo": "https://s.sde.globo.com/media/organizations/2020/02/10/bangu-logo-escudo.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359085,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "São Januário",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Vasco",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg"
+          },
+          "visitante": {
+            "nome": "Botafogo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359091,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Nova Iguaçu",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Nova-Iguacu-01.svg"
+          },
+          "visitante": {
+            "nome": "Botafogo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359093,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Nilton Santos (Engenhão)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Botafogo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg"
+          },
+          "visitante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359103,
+          "data": "2027-02-07",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Raulino de Oliveira",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Volta Redonda",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/27/Volta-Redonda-2020.svg"
+          },
+          "visitante": {
+            "nome": "Botafogo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "corinthians": {
+      "name": "Corinthians",
+      "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg",
+      "matches": [
+        {
+          "id": 359007,
+          "data": "2027-01-10",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "visitante": {
+            "nome": "Novorizontino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Novohorizontino.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359014,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Noroeste",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/12/noroeste_bauru.svg"
+          },
+          "visitante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359028,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "visitante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359030,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "visitante": {
+            "nome": "Capivariano",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/12/capivariano-66502.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359039,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "visitante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359050,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "visitante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359055,
+          "data": "2027-02-06",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "visitante": {
+            "nome": "Primavera-SP",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/24/primavera-indaiatuba.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "criciuma": {
+      "name": "Criciúma",
+      "escudo": "https://s.sde.globo.com/media/teams/2026/01/16/criciuma-2026-svg-79692.svg",
+      "matches": [
+        {
+          "id": 359108,
+          "data": "2027-01-10",
+          "hora": "18:00",
+          "campeonato": "Campeonato Catarinense",
+          "local": "Heriberto Hülse",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Criciúma",
+            "escudo": "https://s.sde.globo.com/media/teams/2026/01/16/criciuma-2026-svg-79692.svg"
+          },
+          "visitante": {
+            "nome": "Concórdia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2023/05/01/Concórdia.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359310,
+          "data": "2027-01-14",
+          "hora": "19:30",
+          "campeonato": "Campeonato Catarinense",
+          "local": "Arena Simon",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Brusque",
+            "escudo": "https://s.sde.globo.com/media/organizations/2020/09/06/brusque.svg"
+          },
+          "visitante": {
+            "nome": "Criciúma",
+            "escudo": "https://s.sde.globo.com/media/teams/2026/01/16/criciuma-2026-svg-79692.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359314,
+          "data": "2027-01-17",
+          "hora": "17:00",
+          "campeonato": "Campeonato Catarinense",
+          "local": "Heriberto Hülse",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Criciúma",
+            "escudo": "https://s.sde.globo.com/media/teams/2026/01/16/criciuma-2026-svg-79692.svg"
+          },
+          "visitante": {
+            "nome": "Santa Catarina",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/15/santa-catarina.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359321,
+          "data": "2027-01-20",
+          "hora": "20:00",
+          "campeonato": "Campeonato Catarinense",
+          "local": "Heriberto Hülse",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Criciúma",
+            "escudo": "https://s.sde.globo.com/media/teams/2026/01/16/criciuma-2026-svg-79692.svg"
+          },
+          "visitante": {
+            "nome": "Hercílio Luz",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/05/05/Hercilio-Luz.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359323,
+          "data": "2027-01-24",
+          "hora": "17:00",
+          "campeonato": "Campeonato Catarinense",
+          "local": "Arena Condá",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Chapecoense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/21/CHAPECOENSE-2018.svg"
+          },
+          "visitante": {
+            "nome": "Criciúma",
+            "escudo": "https://s.sde.globo.com/media/teams/2026/01/16/criciuma-2026-svg-79692.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359328,
+          "data": "2027-01-31",
+          "hora": "17:00",
+          "campeonato": "Campeonato Catarinense",
+          "local": "Heriberto Hülse",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Criciúma",
+            "escudo": "https://s.sde.globo.com/media/teams/2026/01/16/criciuma-2026-svg-79692.svg"
+          },
+          "visitante": {
+            "nome": "Camboriú",
+            "escudo": "https://s.sde.globo.com/media/organizations/2023/05/01/Camboriú.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359333,
+          "data": "2027-02-06",
+          "hora": "17:00",
+          "campeonato": "Campeonato Catarinense",
+          "local": "Arena Barra FC",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Barra-SC",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/19/svg.svg"
+          },
+          "visitante": {
+            "nome": "Criciúma",
+            "escudo": "https://s.sde.globo.com/media/teams/2026/01/16/criciuma-2026-svg-79692.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "cruzeiro": {
+      "name": "Cruzeiro",
+      "escudo": "https://s.sde.globo.com/media/organizations/2021/02/13/cruzeiro_2021.svg",
+      "matches": [
+        {
+          "id": 359218,
+          "data": "2027-01-06",
+          "hora": "19:30",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Castor Cifuentes",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Villa Nova-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Villa_Nova.svg"
+          },
+          "visitante": {
+            "nome": "Cruzeiro",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/02/13/cruzeiro_2021.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359225,
+          "data": "2027-01-10",
+          "hora": "17:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Mineirão",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Cruzeiro",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/02/13/cruzeiro_2021.svg"
+          },
+          "visitante": {
+            "nome": "Betim",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/22/Betim.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359231,
+          "data": "2027-01-13",
+          "hora": "20:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Arena Credinor",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "North",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/06/North_EC.svg"
+          },
+          "visitante": {
+            "nome": "Cruzeiro",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/02/13/cruzeiro_2021.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359237,
+          "data": "2027-01-17",
+          "hora": "17:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Mineirão",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Cruzeiro",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/02/13/cruzeiro_2021.svg"
+          },
+          "visitante": {
+            "nome": "Atlético-MG",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/10/atletico-mg.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359239,
+          "data": "2027-01-20",
+          "hora": "19:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Tombos",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Tombense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/21/Tombense.svg"
+          },
+          "visitante": {
+            "nome": "Cruzeiro",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/02/13/cruzeiro_2021.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359245,
+          "data": "2027-01-23",
+          "hora": "16:00",
+          "campeonato": "Campeonato Mineiro",
+          "local": "Mineirão",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Cruzeiro",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/02/13/cruzeiro_2021.svg"
+          },
+          "visitante": {
+            "nome": "Pouso Alegre",
+            "escudo": "https://s.sde.globo.com/media/organizations/2022/01/20/Pouso_Alegre_Futebol_Clube-mineiro.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "cuiaba": {
+      "name": "Cuiabá",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/12/26/Cuiaba_EC.svg",
+      "matches": []
+    },
+    "flamengo": {
+      "name": "Flamengo",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg",
+      "matches": [
+        {
+          "id": 359069,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "visitante": {
+            "nome": "Boavista",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/01/04/Boavista-RJ-2024_mfHhZWb.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359075,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Portuguesa-RJ",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/04/portuguesa-rj-escudo-svg-66234.svg"
+          },
+          "visitante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359081,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Americano",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/05/19/escudos-01-81201.svg"
+          },
+          "visitante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359372,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Supercopa do Brasil",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "visitante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359093,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Nilton Santos (Engenhão)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Botafogo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg"
+          },
+          "visitante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359099,
+          "data": "2027-02-07",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Maracanã",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "visitante": {
+            "nome": "Fluminense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "fluminense": {
+      "name": "Fluminense",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg",
+      "matches": [
+        {
+          "id": 359073,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fluminense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg"
+          },
+          "visitante": {
+            "nome": "Volta Redonda",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/27/Volta-Redonda-2020.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359080,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Nova Iguaçu",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Nova-Iguacu-01.svg"
+          },
+          "visitante": {
+            "nome": "Fluminense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359083,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Sampaio Corrêa-RJ",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/17/sampaio_correia_rj.svg"
+          },
+          "visitante": {
+            "nome": "Fluminense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359087,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Maracanã",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fluminense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg"
+          },
+          "visitante": {
+            "nome": "Vasco",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359095,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Maracanã",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fluminense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg"
+          },
+          "visitante": {
+            "nome": "Bangu",
+            "escudo": "https://s.sde.globo.com/media/organizations/2020/02/10/bangu-logo-escudo.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359099,
+          "data": "2027-02-07",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Maracanã",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "visitante": {
+            "nome": "Fluminense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "fortaleza": {
+      "name": "Fortaleza",
+      "escudo": "https://s.sde.globo.com/media/organizations/2021/09/19/Fortaleza_2021_1.svg",
+      "matches": [
+        {
+          "id": 358679,
+          "data": "2027-01-06",
+          "hora": "A definir",
+          "campeonato": "Campeonato Cearense",
+          "local": "Presidente Vargas (CE)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fortaleza",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/19/Fortaleza_2021_1.svg"
+          },
+          "visitante": {
+            "nome": "Itapipoca",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/11/19/itapipoca.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358683,
+          "data": "2027-01-09",
+          "hora": "A definir",
+          "campeonato": "Campeonato Cearense",
+          "local": "Presidente Vargas (CE)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Floresta",
+            "escudo": "https://s.sde.globo.com/media/organizations/2023/05/01/Floresta_Esporte_Clube.svg"
+          },
+          "visitante": {
+            "nome": "Fortaleza",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/19/Fortaleza_2021_1.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358688,
+          "data": "2027-01-12",
+          "hora": "A definir",
+          "campeonato": "Campeonato Cearense",
+          "local": "Presidente Vargas (CE)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fortaleza",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/19/Fortaleza_2021_1.svg"
+          },
+          "visitante": {
+            "nome": "Maranguape",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/06/Maranguape.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358697,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Cearense",
+          "local": "Romeirão",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Icasa",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/11/19/icasa.svg"
+          },
+          "visitante": {
+            "nome": "Fortaleza",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/19/Fortaleza_2021_1.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358702,
+          "data": "2027-01-21",
+          "hora": "A definir",
+          "campeonato": "Campeonato Cearense",
+          "local": "Presidente Vargas (CE)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fortaleza",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/19/Fortaleza_2021_1.svg"
+          },
+          "visitante": {
+            "nome": "Iguatu",
+            "escudo": "https://s.sde.globo.com/media/organizations/2023/05/01/Iguatu.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358705,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Cearense",
+          "local": "Presidente Vargas (CE)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Ferroviário",
+            "escudo": "https://s.sde.globo.com/media/organizations/2023/05/01/Ferroviário.svg"
+          },
+          "visitante": {
+            "nome": "Fortaleza",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/19/Fortaleza_2021_1.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358710,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Cearense",
+          "local": "Castelão (CE)",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fortaleza",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/19/Fortaleza_2021_1.svg"
+          },
+          "visitante": {
+            "nome": "Ceará",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/10/10/ceara.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "gremio": {
+      "name": "Grêmio",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg",
+      "matches": [
+        {
+          "id": 359773,
+          "data": "2027-01-09",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Arena do Grêmio",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Grêmio",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg"
+          },
+          "visitante": {
+            "nome": "Ypiranga-RS",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/18/Ypiranga-RS.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359781,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Estádio do Vale",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Novo Hamburgo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/02/Novo_Hamburgo-01.svg"
+          },
+          "visitante": {
+            "nome": "Grêmio",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359785,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "19 de Outubro",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "São Luiz",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/03/Esporte_Clube_Sao_Luiz_de_Ijui-RS-01.svg"
+          },
+          "visitante": {
+            "nome": "Grêmio",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359791,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Arena do Grêmio",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Grêmio",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg"
+          },
+          "visitante": {
+            "nome": "Internacional",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/internacional.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359796,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Arena do Grêmio",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Grêmio",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg"
+          },
+          "visitante": {
+            "nome": "Brasil de Pelotas",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/brasil-de-pelotas.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359805,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Alfredo Jaconi",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Juventude",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/29/Juventude-2021-01.svg"
+          },
+          "visitante": {
+            "nome": "Grêmio",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "internacional": {
+      "name": "Internacional",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/internacional.svg",
+      "matches": [
+        {
+          "id": 359772,
+          "data": "2027-01-09",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Francisco Novelletto",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "São José-RS",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/03/São_José-RS-01.svg"
+          },
+          "visitante": {
+            "nome": "Internacional",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/internacional.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359780,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Beira-Rio",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Internacional",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/internacional.svg"
+          },
+          "visitante": {
+            "nome": "Monsoon",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/08/monsoon.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359784,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Beira-Rio",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Internacional",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/internacional.svg"
+          },
+          "visitante": {
+            "nome": "Guarany de Bagé",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/20/GUARANY_DE_BAGÉ.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359791,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Arena do Grêmio",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Grêmio",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg"
+          },
+          "visitante": {
+            "nome": "Internacional",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/internacional.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359798,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Vermelhão da Serra",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Passo Fundo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/12/10/Esporte_Clube_Passo_Fundo_logo.svg"
+          },
+          "visitante": {
+            "nome": "Internacional",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/internacional.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359804,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Beira-Rio",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Internacional",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/internacional.svg"
+          },
+          "visitante": {
+            "nome": "Caxias",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/05/svg-caxias.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "juventude": {
+      "name": "Juventude",
+      "escudo": "https://s.sde.globo.com/media/organizations/2021/04/29/Juventude-2021-01.svg",
+      "matches": [
+        {
+          "id": 359776,
+          "data": "2027-01-09",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Estrela D'Alva",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Guarany de Bagé",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/20/GUARANY_DE_BAGÉ.svg"
+          },
+          "visitante": {
+            "nome": "Juventude",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/29/Juventude-2021-01.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359782,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Alfredo Jaconi",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Juventude",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/29/Juventude-2021-01.svg"
+          },
+          "visitante": {
+            "nome": "São José-RS",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/03/São_José-RS-01.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359789,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Alfredo Jaconi",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Juventude",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/29/Juventude-2021-01.svg"
+          },
+          "visitante": {
+            "nome": "Passo Fundo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/12/10/Esporte_Clube_Passo_Fundo_logo.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359793,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Centenário",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Caxias",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/05/svg-caxias.svg"
+          },
+          "visitante": {
+            "nome": "Juventude",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/29/Juventude-2021-01.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359800,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Montanha dos Vinhedos",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Monsoon",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/01/08/monsoon.svg"
+          },
+          "visitante": {
+            "nome": "Juventude",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/29/Juventude-2021-01.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359805,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Gaúcho",
+          "local": "Alfredo Jaconi",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Juventude",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/04/29/Juventude-2021-01.svg"
+          },
+          "visitante": {
+            "nome": "Grêmio",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/gremio.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "palmeiras": {
+      "name": "Palmeiras",
+      "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg",
+      "matches": [
+        {
+          "id": 359528,
+          "data": "2026-12-12",
+          "hora": "14:00",
+          "campeonato": "Copa Intercontinental",
+          "local": "Jassim Bin Hamad",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "visitante": {
+            "nome": "Mamelodi Sundowns",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/05/20/Mamelodi_Sundowns.svg"
+          },
+          "ondeAssistir": [
+            "SporTV",
+            "Globo",
+            "Ge TV"
+          ]
+        },
+        {
+          "id": 359006,
+          "data": "2027-01-10",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Capivariano",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/12/capivariano-66502.svg"
+          },
+          "visitante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359018,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "visitante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359023,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Primavera-SP",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/24/primavera-indaiatuba.svg"
+          },
+          "visitante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359032,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Guarani",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/guarani.svg"
+          },
+          "visitante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359042,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "visitante": {
+            "nome": "Ferroviária",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Ferroviaria_Araraquara.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359372,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Supercopa do Brasil",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Flamengo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/04/10/Flamengo-2018.svg"
+          },
+          "visitante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "red-bull-bragantino": {
+      "name": "Red Bull Bragantino",
+      "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg",
+      "matches": [
+        {
+          "id": 359010,
+          "data": "2027-01-10",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bragantino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg"
+          },
+          "visitante": {
+            "nome": "Noroeste",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/12/noroeste_bauru.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359015,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Guarani",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/guarani.svg"
+          },
+          "visitante": {
+            "nome": "Bragantino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359025,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Novorizontino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Novohorizontino.svg"
+          },
+          "visitante": {
+            "nome": "Bragantino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359034,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bragantino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg"
+          },
+          "visitante": {
+            "nome": "Portuguesa",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/12/portuguesa-66509.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359038,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Capivariano",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/12/capivariano-66502.svg"
+          },
+          "visitante": {
+            "nome": "Bragantino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359051,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bragantino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg"
+          },
+          "visitante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359057,
+          "data": "2027-02-06",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bragantino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg"
+          },
+          "visitante": {
+            "nome": "Ferroviária",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Ferroviaria_Araraquara.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "santos": {
+      "name": "Santos",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg",
+      "matches": [
+        {
+          "id": 359011,
+          "data": "2027-01-10",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "visitante": {
+            "nome": "Guarani",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/guarani.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359018,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "visitante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359027,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "visitante": {
+            "nome": "Juventus-SP",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/02/20/Juventus_SVG.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359035,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "visitante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359039,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "visitante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359051,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bragantino",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/06/28/bragantino.svg"
+          },
+          "visitante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359058,
+          "data": "2027-02-06",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "visitante": {
+            "nome": "Portuguesa",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/12/portuguesa-66509.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "sao-paulo": {
+      "name": "São Paulo",
+      "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg",
+      "matches": [
+        {
+          "id": 359012,
+          "data": "2027-01-10",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "visitante": {
+            "nome": "Mirassol",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/07/17/MIrassol.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359019,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Portuguesa",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/12/portuguesa-66509.svg"
+          },
+          "visitante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359028,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "visitante": {
+            "nome": "Corinthians",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/10/09/Corinthians_2024_Q4ahot4.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359035,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Santos",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/12/santos.svg"
+          },
+          "visitante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359044,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "São Bernardo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2022/01/20/Sao_Bernardo.svg"
+          },
+          "visitante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359052,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "visitante": {
+            "nome": "Botafogo-SP",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/05/15/BFC.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359060,
+          "data": "2027-02-06",
+          "hora": "A definir",
+          "campeonato": "Campeonato Paulista",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "São Paulo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/sao-paulo.svg"
+          },
+          "visitante": {
+            "nome": "Palmeiras",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/07/06/Palmeiras.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "vasco": {
+      "name": "Vasco",
+      "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg",
+      "matches": [
+        {
+          "id": 359070,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "São Januário",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Vasco",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg"
+          },
+          "visitante": {
+            "nome": "Madureira",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/madureira.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359076,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Bacaxá",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Boavista",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/01/04/Boavista-RJ-2024_mfHhZWb.svg"
+          },
+          "visitante": {
+            "nome": "Vasco",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359085,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "São Januário",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Vasco",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg"
+          },
+          "visitante": {
+            "nome": "Botafogo",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-svg.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359087,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "Maracanã",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fluminense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/fluminense.svg"
+          },
+          "visitante": {
+            "nome": "Vasco",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359094,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Americano",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/05/19/escudos-01-81201.svg"
+          },
+          "visitante": {
+            "nome": "Vasco",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 359100,
+          "data": "2027-02-07",
+          "hora": "A definir",
+          "campeonato": "Campeonato Carioca",
+          "local": "São Januário",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Vasco",
+            "escudo": "https://s.sde.globo.com/media/organizations/2021/09/04/vasco_SVG.svg"
+          },
+          "visitante": {
+            "nome": "Portuguesa-RJ",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/04/portuguesa-rj-escudo-svg-66234.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "vitoria": {
+      "name": "Vitória",
+      "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg",
+      "matches": [
+        {
+          "id": 358727,
+          "data": "2027-01-10",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Vitória",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg"
+          },
+          "visitante": {
+            "nome": "Barcelona de Ilhéus",
+            "escudo": "https://s.sde.globo.com/media/organizations/2024/01/24/Barcelona-BA.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358730,
+          "data": "2027-01-13",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Juazeirense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/11/27/sociedade-desportiva-juazeirense-svg-79065.svg"
+          },
+          "visitante": {
+            "nome": "Vitória",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358737,
+          "data": "2027-01-17",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Vitória",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg"
+          },
+          "visitante": {
+            "nome": "Porto-BA",
+            "escudo": "https://s.sde.globo.com/media/organizations/2026/02/11/Porto-BA.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358742,
+          "data": "2027-01-20",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Vitória",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg"
+          },
+          "visitante": {
+            "nome": "Jacuipense",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Jacuipense.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358744,
+          "data": "2027-01-24",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Bahia",
+            "escudo": "https://s.sde.globo.com/media/organizations/2018/03/11/bahia.svg"
+          },
+          "visitante": {
+            "nome": "Vitória",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358752,
+          "data": "2027-01-31",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Vitória",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg"
+          },
+          "visitante": {
+            "nome": "Jequié",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Jequié.svg"
+          },
+          "ondeAssistir": []
+        },
+        {
+          "id": 358753,
+          "data": "2027-02-07",
+          "hora": "A definir",
+          "campeonato": "Campeonato Baiano",
+          "local": "A definir",
+          "aoVivo": false,
+          "placar": null,
+          "mandante": {
+            "nome": "Fluminense de Feira",
+            "escudo": "https://s.sde.globo.com/media/organizations/2019/01/08/Fluminense_de_feira.svg"
+          },
+          "visitante": {
+            "nome": "Vitória",
+            "escudo": "https://s.sde.globo.com/media/organizations/2025/12/18/Vitoria_2025.svg"
+          },
+          "ondeAssistir": []
+        }
+      ]
+    },
+    "brasil": {
+      "name": "Seleção Brasileira",
+      "escudo": "https://s.sde.globo.com/media/organizations/2019/07/16/Brasil_rgYHF6Z.svg",
+      "matches": []
+    }
+  }
+}
